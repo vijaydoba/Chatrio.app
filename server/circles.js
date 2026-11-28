@@ -20,7 +20,8 @@ function signup({ email, name, password }) {
     .prepare("INSERT INTO users (email, name, pass_hash, created_at) VALUES (?, ?, ?, ?)")
     .run(email, name, pass_hash, Date.now());
   const user = db.prepare("SELECT * FROM users WHERE id = ?").get(info.lastInsertRowid);
-  return { token: signToken(user), user: publicUser(user) };
+  // A password signup always creates a fresh account (409s above if it exists).
+  return { token: signToken(user), user: publicUser(user), isNew: true };
 }
 
 function login({ email, password }) {

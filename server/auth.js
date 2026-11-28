@@ -50,13 +50,15 @@ function getUserByEmail(email) {
   return db.prepare("SELECT * FROM users WHERE email = ?").get(email);
 }
 
+// Returns { user, isNew } so callers can tell a brand-new account apart from
+// a returning sign-in (used to fire the GA4 `sign_up` event only once).
 function findOrCreateByEmail(email, name) {
   const existing = getUserByEmail(email);
-  if (existing) return existing;
+  if (existing) return { user: existing, isNew: false };
   const info = db
     .prepare("INSERT INTO users (email, name, pass_hash, created_at) VALUES (?, ?, ?, ?)")
     .run(email, (name || email.split("@")[0]).slice(0, 32), OAUTH_PASS_SENTINEL, Date.now());
-  return getUserById(info.lastInsertRowid);
+  return { user: getUserById(info.lastInsertRowid), isNew: true };
 }
 
 // --- Passwordless email code ---
@@ -100,8 +102,8 @@ function verifyCode({ email, code }) {
   }
 
   db.prepare("DELETE FROM verification_codes WHERE id = ?").run(row.id);
-  const user = findOrCreateByEmail(email);
-  return { token: signToken(user), user: publicUser(user) };
+  const { user, isNew } = findOrCreateByEmail(email);
+  return { token: signToken(user), user: publicUser(user), isNew };
 }
 
 // --- Google sign-in ---
@@ -123,12 +125,14 @@ async function googleSignIn({ idToken }) {
 
   const email = payload.email.toLowerCase();
   let user = db.prepare("SELECT * FROM users WHERE google_id = ?").get(payload.sub);
+  let isNew = false;
   if (!user) {
-    user = findOrCreateByEmail(email, payload.name);
-    db.prepare("UPDATE users SET google_id = ? WHERE id = ?").run(payload.sub, user.id);
-    user = getUserById(user.id);
+    const created = findOrCreateByEmail(email, payload.name);
+    isNew = created.isNew;
+    db.prepare("UPDATE users SET google_id = ? WHERE id = ?").run(payload.sub, created.user.id);
+    user = getUserById(created.user.id);
   }
-  return { token: signToken(user), user: publicUser(user) };
+  return { token: signToken(user), user: publicUser(user), isNew };
 }
 
 // --- Email delivery (Resend). Falls back to a console log in dev so the

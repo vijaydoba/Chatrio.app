@@ -1,6 +1,7 @@
 // Lightweight auth context for Circles mode. Token persisted in localStorage.
 import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { API_BASE } from "./config";
+import { trackSignup } from "./analytics";
 
 export type AuthUser = { id: number; email: string; name: string };
 
@@ -62,6 +63,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     localStorage.setItem(TOKEN_KEY, data.token);
     setToken(data.token);
     setUser(data.user);
+    trackSignup("password");
   }, []);
 
   const login = useCallback(async (email: string, password: string) => {
@@ -80,6 +82,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     localStorage.setItem(TOKEN_KEY, data.token);
     setToken(data.token);
     setUser(data.user);
+    // Code sign-in doubles as login for returning users; only new accounts count.
+    if (data.isNew) trackSignup("email_code");
   }, []);
 
   const googleSignIn = useCallback(async (idToken: string) => {
@@ -87,6 +91,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     localStorage.setItem(TOKEN_KEY, data.token);
     setToken(data.token);
     setUser(data.user);
+    // Google button also logs returning users in; only count first-time accounts.
+    if (data.isNew) trackSignup("google");
   }, []);
 
   const logout = useCallback(() => {
