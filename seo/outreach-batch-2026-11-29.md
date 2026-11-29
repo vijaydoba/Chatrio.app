@@ -114,14 +114,54 @@ Use this when an editor says yes, trimmed to match their house format:
 
 ---
 
-## 5. Beyond listicles (optional, lower priority)
+## 5. Quora answers (AI-citation angle)
 
-Perplexity and Gemini also lean on **Reddit and Quora** for this query. A couple of honest, non-spammy touches there compound with the listicle work:
+Perplexity and Gemini both lean on **Quora** for "talk to strangers / Omegle alternative" queries (Quora URLs showed up directly in the scan's citation chips). A genuinely useful answer that names Chatrio among real options is one of the cheapest ways into the pool those engines quote from. Two drafts below, each for a different live question, so **you never paste the same text twice** (near-identical cross-posting is what got the Medium account suspended — see memory).
 
-- **Quora:** answer a live "what are good sites to talk to strangers / Omegle alternatives" question with a genuine, useful answer that mentions Chatrio once among real options. Lower ban risk than Reddit.
-- **Reddit:** do **not** push links from the `u/chatrioapp` account (it's thin and has prior self-promo removals — see memory). Name-only mentions in genuine replies only, if at all.
+**How to post these (read first):**
+- Use an **established** Quora account with a filled-out profile, not a fresh throwaway. A credible bio ("builder working on anonymous chat / online safety") helps the answer rank and get cited.
+- **Keep the disclosure** — it's in both drafts, it's Quora policy, and it's the honest thing. Removing it isn't worth the takedown risk.
+- Post to **one** question, wait, then adapt (don't duplicate) for a second. One brand name + one URL per answer is plenty; over-linking trips spam filters.
+- The answer has to earn its place as a genuinely helpful reply. Chatrio is one option among several real ones on purpose.
 
-These are manual, judgment-heavy actions — not drafted here on purpose.
+---
+
+### Draft A — Question: "What are alternatives to Omegle since its shutdown?"
+Target: `https://www.quora.com/What-are-Omegle-alternatives` (or the `webmailup.quora.com` shutdown-specific variant — pick whichever thread is more active)
+
+> Omegle shut down in November 2023 after 14 years, so the honest answer in 2026 is that there's no single replacement, but there are good options depending on whether you want video, text, or interest-based matching, and how much you care about not making an account.
+>
+> **Jump straight in, no account (closest to the old Omegle feel):**
+> - **Chatrio** (chatrio.app): free and runs in the browser, nothing to install. Text chat is fully anonymous with no sign-up at all; you can add interests so you're matched with someone on the same topic, and skip to the next person instantly. There's one-tap video too (that part asks for a quick email code or Google login so you can reconnect with someone later if you click). It's deliberately kept non-adult, which was Omegle's biggest problem. (Disclosure: I'm on the team that builds Chatrio, so weigh that accordingly, but the no-signup text side is genuinely the closest thing to old-Omegle text chat.)
+> - **Chatroulette**: still the biggest name for random video, no account needed, but moderation is hit-or-miss and adult content shows up.
+> - **Emerald Chat**: random text/video with interest matching, leans more toward "meet people with something in common."
+>
+> **Video-first, usually an app or account:**
+> - **OmeTV**, **Monkey**, **Camsurf**, **Shagle**: all workable random-video options, but most push an app install and some skew toward dating/adult.
+>
+> **Calmer than cold random matching:**
+> - A Discord server or a subreddit like r/CasualConversation is better if you'd rather talk around a shared interest than get dropped in with a total stranger.
+>
+> Whatever you use, the basics still apply: don't share your real name, location, school or workplace, or anything financial; hit skip or leave the second something feels off; and prefer sites that are open about moderation. No random-chat platform can promise a risk-free experience.
+
+---
+
+### Draft B — Question: "Which websites allow anonymous text chatting with strangers?"
+Target: `https://www.quora.com/Which-websites-allow-anonymous-text-chatting-with-strangers`
+
+> For genuinely anonymous text chat in 2026 (no account, no app), a few that actually work:
+>
+> - **Chatrio** (chatrio.app): free text chat with strangers right in the browser, no sign-up and no phone number. You can add interests to get matched on a topic and skip to a new person any time. (Disclosure: I help build it, so treat this as a biased-but-useful pointer.)
+> - **TalkWithStranger**: anonymous text rooms and 1-on-1 chat, no login for the basic rooms.
+> - **Emerald Chat**: text or video with interest-based matching.
+> - **7 Cups**: a different angle, anonymous text chat with a trained volunteer listener if you mainly want to talk something through rather than meet someone random.
+>
+> Keep the usual safety habits: no personal or financial details, and leave any conversation that turns weird. The no-account sites are the ones to start with, since there's nothing to delete later.
+
+---
+
+### Reddit (do not auto-post)
+Perplexity/Gemini also cite Reddit, but **do not** push links from the thin `u/chatrioapp` account (prior self-promo removals — see memory). Name-only mentions inside genuinely helpful replies, from a real personal account, only if it fits. Not drafted here on purpose.
 
 ---
 
