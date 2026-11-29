@@ -185,6 +185,18 @@ const faqs = [
     q: "Can I video chat on Chatrio?",
     a: "Yes — two ways. Escalate any text chat to a live video call with one tap using the camera icon, or go straight to Random Video Chat for a match where video starts the instant you're connected. No account needed for either.",
   },
+  {
+    q: "Is it safe to talk to strangers online?",
+    a: "It's safest when you stay anonymous. Chatrio never asks for your real name, email, or phone number for text chat, and no chat history is stored. Keep personal and financial details out of the conversation, use the one-click report and the skip button if anyone makes you uncomfortable, and leave any chat that feels off. No random-chat site can promise a risk-free experience, which is exactly why Chatrio keeps you anonymous by default.",
+  },
+  {
+    q: "What happened to Omegle, and what can I use instead?",
+    a: "Omegle shut down in November 2023 after 14 years. Chatrio is a free, no-sign-up replacement that keeps the instant \"match with a stranger\" feel — text or one-tap video right in your browser — with interest matching and a deliberately non-adult focus. Nothing to download and no account to start.",
+  },
+  {
+    q: "What is the best way to talk to strangers online?",
+    a: "Decide the format first: text, video, or interest-based. For a free, anonymous conversation with no sign-up, open Chatrio and get matched with someone new in seconds by text or video, with optional interest matching so you share a topic. With no account, no app, and no payment to start, it's the fastest way to go from \"I want to talk to someone\" to an actual conversation.",
+  },
 ];
 
 // Decorative mascot wrapped in Motion so it springs on hover/tap — the one bit
