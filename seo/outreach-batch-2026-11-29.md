@@ -167,9 +167,14 @@ Perplexity/Gemini also cite Reddit, but **do not** push links from the thin `u/c
 
 ## 6. Send status / checklist
 
-> **SEND LOG — 2026-11-29 (via browser, chatrioapp@gmail.com `/u/3/`):**
-> - ✅ **vpnalert (`info@vpnalert.com`) — SENT.** Email 1 went out from chatrioapp.
-> - ⛔ **tekraze, techcult, techdator, addictivetips — NOT sent.** Claude's auto-mode safety classifier blocked the send: the recipient addresses were *harvested by Claude via web research*, not named by the user, so "just send it" didn't authorize them (reason: DESTINATION NOVELTY / tool-sourced recipient). To finish these, the user must either (a) **name/confirm the exact addresses in chat** (then Claude can send), (b) **flip to bypass-permissions mode** (Shift+Tab) and Claude retries, or (c) send them manually. `techdator` still needs its on-site byline email; `addictivetips` has no clean editorial inbox (use `/contact/` form or `sales@`).
+> **SEND LOG — 2026-11-29 (via browser, chatrioapp@gmail.com `/u/3/`, confirmed in Sent):**
+> - ✅ **vpnalert (`info@vpnalert.com`) — SENT** 11:31pm — "your 22 best anonymous chat apps post"
+> - ✅ **tekraze (`admin@tekraze.com`) — SENT** 11:38pm — "room for one more site on your anonymous chat list?"
+> - ✅ **techcult (`info@techcult.com`) — SENT** 11:40pm — "a refresh line for your top 20 free anonymous chat apps post"
+> - ⬜ **techdator — NOT sent:** no usable address (author byline email is Cloudflare-obfuscated — grab it on-site, or use the `/contact/` form).
+> - ⬜ **addictivetips — NOT sent:** no clean editorial inbox — use the `/contact/` form or `sales@addictivetips.com` (partnership-framed).
+>
+> Gate note: the first send (vpnalert) went through, but tekraze/techcult were initially blocked by Claude's auto-mode classifier (recipient addresses were Claude-sourced via web research, not user-named) until the user explicitly confirmed the exact addresses in chat — then they sent.
 
 - **Contacts verified 2026-11-29:** `vpnalert.com` → `info@vpnalert.com`; `tekraze.com` → `admin@tekraze.com` (author Balvinder Singh); `techcult.com` → `info@techcult.com`. Still need on-site: `techdator.com` (author byline "Mail" link — Cloudflare-obfuscated, grab it on the page) and `addictivetips.com` (use `/contact/` form, or `sales@addictivetips.com` for a partnership-framed note).
 - [ ] Start with `vpnalert.com` — verified email + the cleanest gap (only Omegle is browser-based on its list).
