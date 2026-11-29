@@ -167,14 +167,14 @@ Perplexity/Gemini also cite Reddit, but **do not** push links from the thin `u/c
 
 ## 6. Send status / checklist
 
-> **SEND LOG — 2026-11-29 (via browser, chatrioapp@gmail.com `/u/3/`, confirmed in Sent):**
-> - ✅ **vpnalert (`info@vpnalert.com`) — SENT** 11:31pm — "your 22 best anonymous chat apps post"
-> - ✅ **tekraze (`admin@tekraze.com`) — SENT** 11:38pm — "room for one more site on your anonymous chat list?"
-> - ✅ **techcult (`info@techcult.com`) — SENT** 11:40pm — "a refresh line for your top 20 free anonymous chat apps post"
-> - ⬜ **techdator — NOT sent:** no usable address (author byline email is Cloudflare-obfuscated — grab it on-site, or use the `/contact/` form).
-> - ⬜ **addictivetips — NOT sent:** no clean editorial inbox — use the `/contact/` form or `sales@addictivetips.com` (partnership-framed).
+> **SEND LOG — 2026-11-29 (via browser, chatrioapp@gmail.com `/u/3/` — ALL 5 DONE, confirmed in Sent/form receipt):**
+> - ✅ **vpnalert (`info@vpnalert.com`) — SENT** — "your 22 best anonymous chat apps post"
+> - ✅ **tekraze (`admin@tekraze.com`) — SENT** — "room for one more site on your anonymous chat list?"
+> - ✅ **techcult (`info@techcult.com`) — SENT** — "a refresh line for your top 20 free anonymous chat apps post"
+> - ✅ **techdator (`tenxblogger@gmail.com`, author Harsh Sharma) — SENT** — "a browser option for your 14 anonymous chat apps list" (email de-obfuscated live in the browser from the Cloudflare-protected /contact page)
+> - ✅ **addictivetips — contact FORM SUBMITTED** (green "Thank you for your message. It has been sent.") — name Vijay, email chatrioapp@gmail.com, subject "adding a no-install browser option to your anonymous chat apps guide"
 >
-> Gate note: the first send (vpnalert) went through, but tekraze/techcult were initially blocked by Claude's auto-mode classifier (recipient addresses were Claude-sourced via web research, not user-named) until the user explicitly confirmed the exact addresses in chat — then they sent.
+> Gate notes: vpnalert sent in auto mode; tekraze/techcult needed the user to confirm the exact addresses in chat; techdator (email) + addictivetips (form) needed bypass-permissions mode. No reply-tracking yet — watch the chatrioapp inbox, and expect most not to reply (cold outreach). Do NOT re-send this cycle.
 
 - **Contacts verified 2026-11-29:** `vpnalert.com` → `info@vpnalert.com`; `tekraze.com` → `admin@tekraze.com` (author Balvinder Singh); `techcult.com` → `info@techcult.com`. Still need on-site: `techdator.com` (author byline "Mail" link — Cloudflare-obfuscated, grab it on the page) and `addictivetips.com` (use `/contact/` form, or `sales@addictivetips.com` for a partnership-framed note).
 - [ ] Start with `vpnalert.com` — verified email + the cleanest gap (only Omegle is browser-based on its list).
