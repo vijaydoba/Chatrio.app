@@ -17,9 +17,9 @@
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `vpnalert.com` | `/resources/22-best-anonymous-chat-apps/` | Aug 1 2026 | Cold editorial | `info@vpnalert.com` ✓verified (Chief Editor: Bram Jansen) | Add Chatrio as the no-signup browser pick | Paste-ready blurb + free testing access | **SEND** |
 | `techdator.com` | `/anonymous-chat-apps/` | **Nov 8 2026** | Cold editorial | On-site email (Cloudflare-obfuscated) / author byline *Harsh Sharma* `[grab on-site]` | Add a browser/no-install entry (list is all mobile apps) | We write the 2-sentence entry (zero work) | **SEND** |
-| `tekraze.com` | `/top-websites-to-chat-anonymously-strangers-online/` | **Nov 11 2026** | Cold editorial | `/contact-us/` form; `[unverified]` `contact@tekraze.com` | Add Chatrio to the sites list (Balvinder Singh) | Paste-ready entry + original screenshot | **SEND** |
+| `tekraze.com` | `/top-websites-to-chat-anonymously-strangers-online/` | **Nov 11 2026** | Cold editorial | `admin@tekraze.com` ✓verified (author Balvinder Singh; alt `hello@tekraze.com`) | Add Chatrio to the sites list | Paste-ready entry + original screenshot | **SEND** |
 | `addictivetips.com` | `/vpn/anonymous-chat-apps/` | Aug 4 2026 | Cold editorial | `/contact/` form (primary); `sales@addictivetips.com` [partnerships]; editorial `[unverified]` | Add the no-download/browser option (list is all app installs) | Formatted entry + cover editorial time | **SEND** |
-| `techcult.com` | `/top-best-free-anonymous-chat-apps/` | Feb 3 2026 (stale) | Cold editorial | `/contact/` form; `[unverified]` `contact@techcult.com` (author: Pete Mitchell) | Add Chatrio on next refresh (list leans on Omegle) | Paste-ready entry + current screenshot (saves refresh work) | **SEND** |
+| `techcult.com` | `/top-best-free-anonymous-chat-apps/` | Feb 3 2026 (stale) | Cold editorial | `info@techcult.com` ✓verified (author: Pete Mitchell) | Add Chatrio on next refresh (list leans on Omegle) | Paste-ready entry + current screenshot (saves refresh work) | **SEND** |
 
 ---
 
@@ -65,7 +65,7 @@ Vijay
 ---
 
 ### Email 3: `tekraze.com` (Cold editorial / recent sites list)
-- **To:** `/contact-us/` form, or `contact@tekraze.com` `[unverified]` — for **Balvinder Singh**
+- **To:** `admin@tekraze.com` ✓verified — **Balvinder Singh** (alt: `hello@tekraze.com`)
 - **Axes:** question subject | article-point opening | 3 sentences | screenshot reward | sign-off `Thanks either way, Vijay`
 
 Subject: room for one more site on your anonymous chat list?
@@ -92,7 +92,7 @@ P.S. If the blog is run by a different person now, point me to whoever owns it a
 ---
 
 ### Email 5: `techcult.com` (Cold editorial / refresh angle)
-- **To:** `/contact/` form; `contact@techcult.com` `[unverified]` — for **Pete Mitchell**'s post
+- **To:** `info@techcult.com` ✓verified — for **Pete Mitchell**'s post
 - **Axes:** section-callout subject | staleness opening | 5 sentences | saves-refresh reward | sign-off `Cheers, Vijay`
 
 Subject: a refresh line for your top 20 free anonymous chat apps post
@@ -166,9 +166,11 @@ Perplexity/Gemini also cite Reddit, but **do not** push links from the thin `u/c
 ---
 
 ## 6. Pre-send checklist (for you)
-- [ ] Start with `vpnalert.com` — the only verified editorial email and the cleanest gap.
-- [ ] Grab the real `techdator.com` contact on-site (author byline "Mail" link) before sending; don't guess it.
-- [ ] Verify the two `[unverified]` guesses (`contact@tekraze.com`, `contact@techcult.com`) or just use the on-site contact form — a bounced guess hurts sender reputation for the whole batch.
+
+> **Sender account:** send these from **`chatrioapp@gmail.com`**. Claude could NOT stage them as Gmail drafts because the mailbox connected to Claude is `vijaydoba0011@gmail.com` (the wrong sender). If you want them staged as ready-to-send drafts, connect the `chatrioapp` Gmail to Claude and say so.
+
+- **Contacts verified 2026-11-29:** `vpnalert.com` → `info@vpnalert.com`; `tekraze.com` → `admin@tekraze.com` (author Balvinder Singh); `techcult.com` → `info@techcult.com`. Still need on-site: `techdator.com` (author byline "Mail" link — Cloudflare-obfuscated, grab it on the page) and `addictivetips.com` (use `/contact/` form, or `sales@addictivetips.com` for a partnership-framed note).
+- [ ] Start with `vpnalert.com` — verified email + the cleanest gap (only Omegle is browser-based on its list).
 - [ ] Budget call: OK to "cover editorial time" where offered (Emails 4 and 5)? If not, say so and I'll swap that reward for the free paste-ready entry only.
 - [ ] Space the sends out; don't fire all five from `chatrioapp@gmail.com` in the same minute.
 - [ ] If techcult declines, promote `techrt.com` from the cut list (same fit, held back only to avoid a duplicate pitch).
