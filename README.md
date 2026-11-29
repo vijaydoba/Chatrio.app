@@ -16,14 +16,14 @@ Tracking the **6 problems** flagged in the external SEO scan (Website speed scor
 
 | # | Problem (from report) | Type | Status |
 |---|------------------------|------|--------|
-| 1 | 21 images missing alt text on `/`, `/chat`, `/login` (7 each) | Code / on‑page | ✅ **Fixed** — code (pending deploy) |
+| 1 | 21 images missing alt text on `/`, `/chat`, `/login` (7 each) | Code / on‑page | ✅ **Fixed & deployed** (2026‑11‑29) |
 | 2 | "talk to strangers online" (14.8k/mo) — not in top 10 | Off‑page authority | ⏳ **Still remaining** |
 | 3 | "no signup chat rooms" (480/mo) — not in top 10 | Off‑page authority | ⏳ **Still remaining** |
 | 4 | "free random text chat" — not in top 10 | Off‑page authority | ⏳ **Still remaining** |
 | 5 | Perplexity doesn't mention Chatrio (ChatGPT & Gemini do) | AI visibility / off‑site | ⏳ **Still remaining** |
 | 6 | 5 of 5 rivals get more organic search traffic | Off‑page authority | ⏳ **Still remaining** |
 
-**1 — Images missing alt text ✅ Fixed (code).** The flagged 21 were the *same 7 images* rendered on all three crawled pages: the floating "online now" avatar faces in `client/src/components/LiveVideoShowcase.tsx` (`BubbleFace`), which shipped with `alt=""`. They sit inside an already‑`aria-hidden` montage stage, so the empty alt was technically valid for accessibility — but crawlers read `alt=""` as "missing" and skip the images for Google Images. Fix: each avatar now gets a real `alt` (`"{Name} — online now on Chatrio"`, mirroring its visible bubble label) and the now‑redundant per‑image `aria-hidden` was dropped (the ancestor stage still hides the montage from screen readers). No other `<img>` on these pages was missing alt (hero cards and the Startup Fame badge already had descriptive alt). Goes live on next deploy.
+**1 — Images missing alt text ✅ Fixed (code).** The flagged 21 were the *same 7 images* rendered on all three crawled pages: the floating "online now" avatar faces in `client/src/components/LiveVideoShowcase.tsx` (`BubbleFace`), which shipped with `alt=""`. They sit inside an already‑`aria-hidden` montage stage, so the empty alt was technically valid for accessibility — but crawlers read `alt=""` as "missing" and skip the images for Google Images. Fix: each avatar now gets a real `alt` (`"{Name} — online now on Chatrio"`, mirroring its visible bubble label) and the now‑redundant per‑image `aria-hidden` was dropped (the ancestor stage still hides the montage from screen readers). No other `<img>` on these pages was missing alt (hero cards and the Startup Fame badge already had descriptive alt). **Deployed 2026‑11‑29** — verified live: 0 empty‑alt images on all three pages (was 7 each / 21 total).
 
 **2–4 — Keyword rankings ⏳ Still remaining.** On‑page targeting is already in place (home `<title>` = "Anonymous Chat – Talk to Strangers Online Free | Chatrio", matching H1/meta). These are high‑competition head terms held by established domains (talkwithstranger.com, chatdate.app, etc.); a code/meta change does **not** move them into the top 10 — the blocker is **domain authority + backlinks**, not technical or on‑page SEO. Ongoing work: `chatrio-authority-plan.md`, `chatrio-outreach-targets.md`, the directory/backlink campaign in `seo/`, and the winnable‑keyword refresh (lower‑KD terms chosen precisely because these head terms are not winnable yet).
 
