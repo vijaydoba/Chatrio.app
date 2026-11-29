@@ -10,6 +10,29 @@
 
 ---
 
+## SEO report remediation (2026‑11‑29)
+
+Tracking the **6 problems** flagged in the external SEO scan (Website speed scored green/59 and was *not* one of the 6). One is a true code fix; the other five are off‑page ranking/authority items that no single code change resolves — those are tracked honestly as **still remaining** with the real blocker and where the ongoing work lives.
+
+| # | Problem (from report) | Type | Status |
+|---|------------------------|------|--------|
+| 1 | 21 images missing alt text on `/`, `/chat`, `/login` (7 each) | Code / on‑page | ✅ **Fixed** — code (pending deploy) |
+| 2 | "talk to strangers online" (14.8k/mo) — not in top 10 | Off‑page authority | ⏳ **Still remaining** |
+| 3 | "no signup chat rooms" (480/mo) — not in top 10 | Off‑page authority | ⏳ **Still remaining** |
+| 4 | "free random text chat" — not in top 10 | Off‑page authority | ⏳ **Still remaining** |
+| 5 | Perplexity doesn't mention Chatrio (ChatGPT & Gemini do) | AI visibility / off‑site | ⏳ **Still remaining** |
+| 6 | 5 of 5 rivals get more organic search traffic | Off‑page authority | ⏳ **Still remaining** |
+
+**1 — Images missing alt text ✅ Fixed (code).** The flagged 21 were the *same 7 images* rendered on all three crawled pages: the floating "online now" avatar faces in `client/src/components/LiveVideoShowcase.tsx` (`BubbleFace`), which shipped with `alt=""`. They sit inside an already‑`aria-hidden` montage stage, so the empty alt was technically valid for accessibility — but crawlers read `alt=""` as "missing" and skip the images for Google Images. Fix: each avatar now gets a real `alt` (`"{Name} — online now on Chatrio"`, mirroring its visible bubble label) and the now‑redundant per‑image `aria-hidden` was dropped (the ancestor stage still hides the montage from screen readers). No other `<img>` on these pages was missing alt (hero cards and the Startup Fame badge already had descriptive alt). Goes live on next deploy.
+
+**2–4 — Keyword rankings ⏳ Still remaining.** On‑page targeting is already in place (home `<title>` = "Anonymous Chat – Talk to Strangers Online Free | Chatrio", matching H1/meta). These are high‑competition head terms held by established domains (talkwithstranger.com, chatdate.app, etc.); a code/meta change does **not** move them into the top 10 — the blocker is **domain authority + backlinks**, not technical or on‑page SEO. Ongoing work: `chatrio-authority-plan.md`, `chatrio-outreach-targets.md`, the directory/backlink campaign in `seo/`, and the winnable‑keyword refresh (lower‑KD terms chosen precisely because these head terms are not winnable yet).
+
+**5 — Perplexity visibility ⏳ Still remaining.** ChatGPT and Gemini already name Chatrio; Perplexity cites third‑party listicles (talkwithstranger, Chatroulette, OmeTV, Emerald Chat) rather than brand sites. Fix path is off‑site: get Chatrio onto the listicles Perplexity cites — not a repo change. Tracked in the AI‑visibility baseline/plan and `chatrio-authority-plan.md`.
+
+**6 — Competitor organic traffic ⏳ Still remaining.** chatrio.app sits at ~1% of the niche's organic visits vs. chatroulette.com (44%), emeraldchat.com (25%), etc. This is the aggregate symptom of #2–5 — purely an authority/scale gap closed over time by the backlink + content + AI‑citation work above, not by a code change.
+
+---
+
 ## Features
 
 - **Anonymous random chat** — get matched with a stranger 1‑on‑1, no account or phone number needed.

@@ -95,14 +95,16 @@ function CallVideo({ feed }: { feed: Feed }) {
   );
 }
 
-// An AI-photo bubble face.
-function BubbleFace({ id }: { id: string }) {
+// An AI-photo bubble face. The whole `.lv-stage` is already aria-hidden, so the
+// montage stays out of the accessibility tree regardless — but a real `alt`
+// lets Google Images index these faces (an empty alt reads as "missing alt" to
+// crawlers). The text mirrors the visible "online now" bubble label beside it.
+function BubbleFace({ id, name }: { id: string; name: string }) {
   return (
     <img
       className="lv-ava"
       src={`/images/people/${id}.webp`}
-      alt=""
-      aria-hidden="true"
+      alt={`${name} — online now on Chatrio`}
       width={480}
       height={480}
       loading="lazy"
@@ -262,7 +264,7 @@ export default function LiveVideoShowcase() {
       {CAST.map((p, i) => (
         <div key={p.id} className={`lv-bubble lv-bubble-${i + 1}`}>
           <span className="lv-bubble-ava">
-            <BubbleFace id={p.id} />
+            <BubbleFace id={p.id} name={p.name} />
             <span className="lv-bubble-dot" />
           </span>
           <span className="lv-bubble-name">
