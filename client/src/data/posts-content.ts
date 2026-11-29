@@ -5132,6 +5132,9 @@ prove that.
       <h3>Which random chat app has the most users in India?</h3>
       <p>Audience size changes by time of day and platform, and comparable country-level numbers are rarely published. For Indian users, browser access, text mode, and no mandatory phone number are more useful criteria than an unverified user-count claim.</p>
 
+      <h3>Where can I get free random text chat?</h3>
+      <p>Chatrio is built for exactly that: free random text chat with strangers right in your browser, no app and no sign-up. Pick your interests, hit New Chat, and you're typing with someone new in seconds — then skip to the next person any time. If you'd rather see each other you can switch a text chat to video with one tap, but text chat stays the default.</p>
+
       <div class="post-related">
         <h3>Related Reading</h3>
         <ul>
