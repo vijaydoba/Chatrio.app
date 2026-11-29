@@ -68,6 +68,13 @@
   </url>
 
   <url>
+    <loc>https://chatrio.app/author/kathrin-vogel</loc>
+    <lastmod>2026-09-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
     <loc>https://chatrio.app/contact</loc>
     <lastmod>2026-09-25</lastmod>
     <changefreq>monthly</changefreq>
@@ -96,6 +103,30 @@
   </url>
 
   <!-- BLOG POSTS -->
+
+  <url>
+    <loc>https://chatrio.app/blog/what-signup-data-reveals-about-talking-to-strangers</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://chatrio.app/images/hero-benefits-of-talking-to-strangers-for-mental-health.png</image:loc></image:image>
+  </url>
+
+  <url>
+    <loc>https://chatrio.app/blog/best-places-to-chat-online-2026</loc>
+    <lastmod>2026-11-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://chatrio.app/images/hero-best-places-to-chat-online-2026.png</image:loc></image:image>
+  </url>
+
+  <url>
+    <loc>https://chatrio.app/blog/whisper-chat-alternatives-2026</loc>
+    <lastmod>2026-11-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://chatrio.app/images/hero-whisper-chat-alternatives-2026.png</image:loc></image:image>
+  </url>
 
   <url>
     <loc>https://chatrio.app/blog/monkey-app-alternatives-2026</loc>
@@ -1053,6 +1084,13 @@
   </url>
 
   <url>
+    <loc>https://chatrio.app/blog/tag/nearby-chat</loc>
+    <lastmod>2026-09-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
     <loc>https://chatrio.app/blog/tag/human-connection</loc>
     <lastmod>2026-09-25</lastmod>
     <changefreq>weekly</changefreq>
@@ -1061,13 +1099,6 @@
 
   <url>
     <loc>https://chatrio.app/blog/tag/mental-wellbeing</loc>
-    <lastmod>2026-09-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://chatrio.app/blog/tag/nearby-chat</loc>
     <lastmod>2026-09-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -1088,14 +1119,14 @@
   </url>
 
   <url>
-    <loc>https://chatrio.app/blog/tag/conversation-starters</loc>
+    <loc>https://chatrio.app/blog/tag/app-alternatives</loc>
     <lastmod>2026-09-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
-    <loc>https://chatrio.app/blog/tag/app-alternatives</loc>
+    <loc>https://chatrio.app/blog/tag/conversation-starters</loc>
     <lastmod>2026-09-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -1123,6 +1154,13 @@
   </url>
 
   <url>
+    <loc>https://chatrio.app/blog/tag/video-chat</loc>
+    <lastmod>2026-09-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
     <loc>https://chatrio.app/blog/tag/community-apps</loc>
     <lastmod>2026-09-25</lastmod>
     <changefreq>weekly</changefreq>
@@ -1138,13 +1176,6 @@
 
   <url>
     <loc>https://chatrio.app/blog/tag/texting</loc>
-    <lastmod>2026-09-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://chatrio.app/blog/tag/video-chat</loc>
     <lastmod>2026-09-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>

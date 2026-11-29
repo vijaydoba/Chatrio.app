@@ -161,6 +161,16 @@ export const CATEGORY_CANONICAL_TAG: Record<string, string> = {
 
 export const POSTS: Post[] = [
   {
+    slug: "what-signup-data-reveals-about-talking-to-strangers",
+    seoTitle: "What Our Signup Data Says About Talking to Strangers",
+    title: "What Our Signup Data Reveals About When People Reach Out to Strangers",
+    excerpt:
+      "We looked at every optional account created on Chatrio. The patterns were clear: most people skip the password, Sunday is when people reach out most, and the urge to connect never clocks out.",
+    thumbnail: "/images/hero-benefits-of-talking-to-strangers-for-mental-health.png",
+    date: "2026-11-29",
+    category: "Chat & Connection",
+  },
+  {
     slug: "best-places-to-chat-online-2026",
     seoTitle: "Best Places to Chat Online in 2026 (Free & Anonymous)",
     title: "The Best Places to Chat Online in 2026 — Free, Anonymous, No Sign-Up",
