@@ -111,6 +111,24 @@
       gtag('config', 'G-PFV6PRM1N2');
     </script>
 
+    <!-- Microsoft Clarity — first-party session replay + heatmaps (project
+         zlza0qcv76). Masking is set to "Strict" in the Clarity dashboard, so no
+         on-screen text (chat messages, usernames, DMs) is ever sent — only
+         layout and interaction. Unlike the ad loader this DOES run on the app
+         routes (/chat, /video-chat, /circles…) — that's where the funnel
+         drop-off insight is — but never during prerender, so the crawler isn't
+         recorded as a session. CSP (nginx) must allow *.clarity.ms + c.bing.com. -->
+    <script>
+      (function () {
+        if (window.__PRERENDERING__) return;
+        (function (c, l, a, r, i, t, y) {
+          c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+          t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+          y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+        })(window, document, "clarity", "script", "zlza0qcv76");
+      })();
+    </script>
+
     <!-- AdSense account ownership marker (static). Loads NO ads, so unlike the
          ad loader below it's safe on every route — including the SPA-fallback
          app routes (/chat, /login, …) that are served the homepage snapshot.

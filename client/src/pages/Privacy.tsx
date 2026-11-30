@@ -136,6 +136,25 @@ export default function Privacy() {
 
       <p className="mt-4">
         <strong className="text-slate-900 dark:text-slate-100">
+          Product analytics &amp; session insights:
+        </strong>{" "}
+        We use privacy-focused analytics — Google Analytics and Microsoft
+        Clarity — to understand how people use Chatrio (which pages are visited,
+        where taps and clicks happen, and where people get stuck) so we can fix
+        problems and improve the experience. Clarity may record anonymized
+        session replays and heatmaps of how the interface is used. It runs in{" "}
+        <strong className="text-slate-900 dark:text-slate-100">
+          strict masking
+        </strong>{" "}
+        mode, which hides the actual on-screen text — including your chat
+        messages, the name you enter, and the people you talk to — before
+        anything leaves your browser, so we only ever see layout and
+        interactions, never your conversations. This data is tied to a random,
+        anonymous identifier, never to your identity.
+      </p>
+
+      <p className="mt-4">
+        <strong className="text-slate-900 dark:text-slate-100">
           Circles (approximate location):
         </strong>{" "}
         Our optional Circles feature lets you discover and chat with people near
@@ -175,6 +194,14 @@ export default function Privacy() {
               Preference Cookies:
             </strong>{" "}
             Remember your settings, such as "Dark Mode" or topic preferences.
+          </li>
+          <li>
+            <strong className="text-slate-700 dark:text-slate-200">
+              Analytics Cookies:
+            </strong>{" "}
+            Used by Google Analytics and Microsoft Clarity to measure how the
+            site is used — anonymously and with on-screen text masked — so we can
+            improve it.
           </li>
           <li>
             <strong className="text-slate-700 dark:text-slate-200">
