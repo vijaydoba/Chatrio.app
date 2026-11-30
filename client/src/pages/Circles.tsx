@@ -3,6 +3,7 @@ import { Helmet } from "react-helmet-async";
 import { useNavigate, NavLink } from "react-router-dom";
 import { useAuth, apiGet, apiPost } from "../auth";
 import { API_BASE } from "../config";
+import { trackWaitlistSignup } from "../analytics";
 import "./circles.css";
 
 // Circles isn't fully live yet — until then, /circles shows a "notify me"
@@ -34,6 +35,7 @@ function CirclesWaitlist() {
       });
       if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || "Something went wrong");
       setStatus("done");
+      trackWaitlistSignup();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong");
       setStatus("error");

@@ -9,6 +9,7 @@ import { OnlineNowBadge } from "./components/OnlineCount";
 import { SOCKET_URL } from "./config";
 import { useKeyboardViewport } from "./useKeyboardViewport";
 import { createVideoCall, VideoCallController, VideoState } from "./videoChat";
+import { trackChatStart, trackMatchFound, trackFirstMessage } from "./analytics";
 import "./App.css";
 
 type MsgStatus = "sending" | "sent" | "delivered";
@@ -91,6 +92,8 @@ export default function Chat({ theme, setTheme, soundOn, setSoundOn }: ChatProps
   const [matched, setMatched] = useState(false);
   const matchTimerRef = useRef<number | null>(null);
   const menuRef = useRef<HTMLDivElement | null>(null);
+  // Guards first_message_sent so it fires once per pairing; reset on each match.
+  const sentFirstMsgRef = useRef(false);
 
   const socketRef = useRef<Socket | null>(null);
   const myIdRef = useRef<string>("");
@@ -261,6 +264,8 @@ export default function Chat({ theme, setTheme, soundOn, setSoundOn }: ChatProps
 
     socket.on("partner_found", ({ partner, partnerId: pid }) => {
       const name = partner || "Stranger";
+      trackMatchFound("text");
+      sentFirstMsgRef.current = false;
       setPartnerName(name);
       setPartnerId(pid || "");
       setHadChat(true);
@@ -420,6 +425,7 @@ export default function Chat({ theme, setTheme, soundOn, setSoundOn }: ChatProps
     socketRef.current.emit("set_gender_pref", { pref: genderPref });
     socketRef.current.emit("ready_to_chat");
     setMode("waiting");
+    trackChatStart();
   };
 
   const chooseMyGender = (g: "male" | "female") => {
@@ -473,6 +479,14 @@ export default function Chat({ theme, setTheme, soundOn, setSoundOn }: ChatProps
   const makeId = () =>
     `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 
+  // Fire first_message_sent once per pairing (text or image counts as the
+  // first real reach-out to the stranger).
+  const markFirstMessage = () => {
+    if (sentFirstMsgRef.current) return;
+    sentFirstMsgRef.current = true;
+    trackFirstMessage("text");
+  };
+
   const sendMessage = () => {
     if (!input.trim() || mode !== "connected") return;
     const msgId = makeId();
@@ -486,6 +500,7 @@ export default function Chat({ theme, setTheme, soundOn, setSoundOn }: ChatProps
       kind: "user",
     });
     socketRef.current?.emit("message", { msgId, text: input });
+    markFirstMessage();
     setInput("");
     socketRef.current?.emit("typing", { typing: false });
     // Keep the keyboard open so the user can keep chatting without re-tapping the input.
@@ -544,6 +559,7 @@ export default function Chat({ theme, setTheme, soundOn, setSoundOn }: ChatProps
           kind: "user",
         });
         socketRef.current?.emit("image", { msgId, image: dataUrl });
+        markFirstMessage();
       };
       img.onerror = () => showNotice("Could not load image.");
       img.src = reader.result as string;

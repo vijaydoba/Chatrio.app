@@ -12,6 +12,7 @@ import {
   circles, connectCirclesSocket, enableWebPush, resyncWebPush, webPushSupported,
   Me, NearbyUser, Incoming, Thread, DmMsg, Group, MyGroup, GroupMsg, BlockedUser, Gender,
 } from "../circlesApi";
+import { trackCircleJoin, trackCircleIntroSent } from "../analytics";
 import { useKeyboardViewport } from "../useKeyboardViewport";
 import "leaflet/dist/leaflet.css";
 import "maplibre-gl/dist/maplibre-gl.css";
@@ -722,6 +723,7 @@ export default function CirclesLocal() {
     if (!composeFor || opener.trim().length < 1) return;
     try {
       await circles.sendRequest(composeFor.id, opener.trim());
+      trackCircleIntroSent();
       toast(`Intro sent to ${composeFor.nickname} — they'll see one message.`);
       setComposeFor(null); setOpener("");
     } catch (e) { toast(e instanceof Error ? e.message : "Failed"); }
@@ -785,6 +787,7 @@ export default function CirclesLocal() {
     if (gName.trim().length < 2) return;
     try {
       const { id } = await circles.createGroup(gName.trim(), gTopic.trim());
+      trackCircleJoin("create");
       setShowCreate(false); setGName(""); setGTopic("");
       await refreshGroups();
       openGroup(id, gName.trim(), gTopic.trim());
@@ -793,7 +796,10 @@ export default function CirclesLocal() {
 
   const joinAndOpen = async (g: Group) => {
     try {
-      if (!g.isMember) await circles.joinGroup(g.id);
+      if (!g.isMember) {
+        await circles.joinGroup(g.id);
+        trackCircleJoin("join");
+      }
       openGroup(g.id, g.name, g.topic);
     } catch (e) { toast(e instanceof Error ? e.message : "Failed"); }
   };

@@ -7,6 +7,7 @@ import { motion, AnimatePresence } from "motion/react";
 import { useAuth } from "../auth";
 import Avatar from "../components/Avatar";
 import { OnlineNowBadge } from "../components/OnlineCount";
+import { trackVideoStart, trackMatchFound, trackFirstMessage, trackAddFriend } from "../analytics";
 import "./video-chat.css";
 
 /* Call-control icons — line icons matching the lobby/send icons already in use,
@@ -244,6 +245,8 @@ export default function VideoChat() {
   const typingTimeoutRef = useRef<number | null>(null);
   const lastTypingEmitRef = useRef<number>(0);
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
+  // Guards first_message_sent so it fires once per pairing; reset on each match.
+  const sentFirstMsgRef = useRef(false);
   const reconnectTargetRef = useRef<number | null>(
     Number(new URLSearchParams(window.location.search).get("reconnect")) || null
   );
@@ -288,6 +291,8 @@ export default function VideoChat() {
 
     socket.on("vc_partner_found", ({ partnerId: pid, partnerUserId: puid }) => {
       reconnectTargetRef.current = null;
+      trackMatchFound("video");
+      sentFirstMsgRef.current = false;
       setPartnerId(pid || "");
       setPartnerUserId(typeof puid === "number" ? puid : null);
       setRemoteStream(null);
@@ -463,6 +468,7 @@ export default function VideoChat() {
       if (socket.connected) startEvent();
       else socket.once("connect", startEvent);
       setMode("waiting");
+      trackVideoStart(!!friendId);
     } catch (err) {
       const name = err instanceof DOMException ? err.name : "";
       if (name === "NotFoundError" || name === "OverconstrainedError" || name === "DevicesNotFoundError") {
@@ -497,6 +503,7 @@ export default function VideoChat() {
   const addFriend = () => {
     if (!partnerUserId || friendStatus !== "idle") return;
     socketRef.current?.emit("vc_friend_request", { toUserId: partnerUserId });
+    trackAddFriend();
   };
 
   const leaveVideoChat = () => {
@@ -524,6 +531,10 @@ export default function VideoChat() {
     const msgId = makeMsgId();
     setMessages((prev) => [...prev, { msgId, text, fromId: myIdRef.current, ts: Date.now(), status: "sending" }]);
     socketRef.current?.emit("vc_message", { msgId, text });
+    if (!sentFirstMsgRef.current) {
+      sentFirstMsgRef.current = true;
+      trackFirstMessage("video");
+    }
     setChatInput("");
     socketRef.current?.emit("vc_typing", { typing: false });
   };
