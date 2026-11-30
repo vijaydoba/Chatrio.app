@@ -10,18 +10,20 @@
 
 ---
 
-## SEO report remediation (2026‑11‑29)
+## SEO report remediation (2026‑11‑29, updated 2026‑11‑30)
 
-Tracking the **6 problems** flagged in the external SEO scan (Website speed scored green/59 and was *not* one of the 6). One is a true code fix; the other five are off‑page ranking/authority items that no single code change resolves — those are tracked honestly as **still remaining** with the real blocker and where the ongoing work lives.
+Tracking the **6 problems** flagged in the external SEO scan (Website speed scored green/59 and was *not* one of the 6). One is a true code fix; the other five are off‑page ranking/authority items that no single code change resolves — those are tracked honestly below with the real blocker and where the ongoing work lives.
+
+> **Where it stands (2026‑11‑30): 1 of 6 fully closed, 5 of 6 still open — but every action on our side is done.** All 5 open items are now waiting on **external / time factors**, not on any code or outreach we can still do: Google recrawl (#3, #4), domain‑authority building (#2, #6), and off‑site pickup (#5). **Pending on YOU (not code): 1 decision** — tekraze replied asking **$50 for a paid link** (rec: pass). See `seo/outreach-batch-2026-11-29.md` for the full send/reply log.
 
 | # | Problem (from report) | Type | Status |
 |---|------------------------|------|--------|
 | 1 | 21 images missing alt text on `/`, `/chat`, `/login` (7 each) | Code / on‑page | ✅ **Fixed & deployed** (2026‑11‑29) |
-| 2 | "talk to strangers online" (14.8k/mo) — not in top 10 | Off‑page authority | ⏳ **Still remaining** |
-| 3 | "no signup chat rooms" (480/mo) — not in top 10 | On‑page + authority (weak SERP = most winnable) | 🟡 **On‑page targeted 2026‑11‑29**, awaiting reindex |
-| 4 | "free random text chat" — not in top 10 | On‑page + authority | 🟡 **On‑page targeted 2026‑11‑29**, awaiting reindex |
-| 5 | Perplexity doesn't mention Chatrio (ChatGPT & Gemini do) | AI visibility / off‑site | ⏳ **Still remaining** |
-| 6 | 5 of 5 rivals get more organic search traffic | Off‑page authority | ⏳ **Still remaining** |
+| 2 | "talk to strangers online" (14.8k/mo) — not in top 10 | Off‑page authority | ⏳ **Open** — on‑page maxed; waiting on authority/time |
+| 3 | "no signup chat rooms" (480/mo) — not in top 10 | On‑page + authority (weak SERP = most winnable) | 🟡 **On‑page shipped**; waiting on Google recrawl |
+| 4 | "free random text chat" — not in top 10 | On‑page + authority | 🟡 **On‑page shipped**; waiting on Google recrawl |
+| 5 | Perplexity doesn't mention Chatrio (ChatGPT & Gemini do) | AI visibility / off‑site | 🟢 **Our‑side work done** — FAQ live + 5/5 outreach sent + 2/2 Quora live; waiting on external pickup |
+| 6 | 5 of 5 rivals get more organic search traffic | Off‑page authority | ⏳ **Open** — authority aggregate of #2–5; waiting on authority/time |
 
 **1 — Images missing alt text ✅ Fixed (code).** The flagged 21 were the *same 7 images* rendered on all three crawled pages: the floating "online now" avatar faces in `client/src/components/LiveVideoShowcase.tsx` (`BubbleFace`), which shipped with `alt=""`. They sit inside an already‑`aria-hidden` montage stage, so the empty alt was technically valid for accessibility — but crawlers read `alt=""` as "missing" and skip the images for Google Images. Fix: each avatar now gets a real `alt` (`"{Name} — online now on Chatrio"`, mirroring its visible bubble label) and the now‑redundant per‑image `aria-hidden` was dropped (the ancestor stage still hides the montage from screen readers). No other `<img>` on these pages was missing alt (hero cards and the Startup Fame badge already had descriptive alt). **Deployed 2026‑11‑29** — verified live: 0 empty‑alt images on all three pages (was 7 each / 21 total).
 
@@ -29,7 +31,12 @@ Tracking the **6 problems** flagged in the external SEO scan (Website speed scor
 
 **#3 & #4 on‑page targeting 2026‑11‑29 (deployed):** unlike #2, these two had **no exact‑phrase coverage** anywhere on the site, so each got a dedicated FAQ (plus an intro mention for #3) added to its best‑fit existing post — "no signup chat rooms" → `free-online-chat-rooms-no-registration-best-2026`, "free random text chat" → `best-free-random-chat-apps-talk-to-strangers` — which also feeds each post's `FAQPage` schema (verified live, phrase now appears 4× per page). **#3 is the most winnable of the three** because its SERP is weak (the report's #1 is a random `.elte.hu` university page). This is a genuine on‑page lever, not churn; rankings lag on‑page changes by days‑to‑weeks, so the status is 🟡 pending Google recrawl, not "fixed." #2 ("talk to strangers online") got no edit on purpose — it's a head term whose page is already maxed.
 
-**5 — Perplexity visibility ⏳ Still remaining (outreach drafted).** ChatGPT and Gemini already name Chatrio; Perplexity cites third‑party listicles (talkwithstranger, Chatroulette, OmeTV, Emerald Chat) rather than brand sites. Fix path is off‑site: get Chatrio onto the ranking "best anonymous chat apps / talk to strangers 2026" roundups those AI engines pull from — not a repo change. **A drafted outreach batch now exists at `seo/outreach-batch-2026-11-29.md`** — 5 vetted ranking roundups (vpnalert, techdator, tekraze, addictivetips, techcult) where Chatrio is absent and a free/no‑signup/browser option fills a real gap, with send/cut rationale and plain‑text email drafts, plus two ready‑to‑post Quora answers targeting the questions those AI engines cite. **Draft only — not sent** (cold‑outreach sends need the owner to review and send). **On‑page GEO 2026‑11‑29 (deployed):** homepage FAQ expanded 12→15 Q&As with the exact questions AI engines field — online‑chat safety, "what happened to Omegle," and "what is the best way to talk to strangers online" — growing the `FAQPage` schema + passage‑extraction surface AI answers quote from (verified live). Also tracked in the AI‑visibility baseline/plan and `chatrio-authority-plan.md`.
+**5 — Perplexity visibility 🟢 Our‑side work done; waiting on external pickup.** ChatGPT and Gemini already name Chatrio; Perplexity cites third‑party listicles (talkwithstranger, Chatroulette, OmeTV, Emerald Chat) rather than brand sites. Fix path is off‑site: get Chatrio onto the ranking roundups + AI‑cited Q&A those engines pull from — not a repo change. Everything we can do has shipped:
+- **On‑page GEO (deployed 2026‑11‑29):** homepage FAQ expanded 12→15 Q&As with the exact questions AI engines field — online‑chat safety, "what happened to Omegle," "what is the best way to talk to strangers online" — growing the `FAQPage` schema + passage‑extraction surface (verified live).
+- **Listicle outreach (sent 2026‑11‑30): 5 of 5** from `chatrioapp@gmail.com` — 4 emails (vpnalert, tekraze, techcult, techdator — the last via an email de‑obfuscated live in the browser) + 1 contact form (addictivetips). 0 bounces. **tekraze replied asking $50 for a paid link → pending user decision (rec: pass).**
+- **Quora (posted 2026‑11‑30): 2 of 2 live** from an aged real account (Vijay Rathod, joined 2020) — "What are Omegle alternatives?" + "What are some free no‑registration online chats?". Rejected the empty "Chatrio App" brand account to avoid a first‑post spam flag. Watch both survive the next few days.
+
+Full send/reply log in `seo/outreach-batch-2026-11-29.md`. Also tracked in the AI‑visibility baseline/plan and `chatrio-authority-plan.md`. What's left is external: editor replies, Quora views accruing, and Perplexity's next re‑scan.
 
 **6 — Competitor organic traffic ⏳ Still remaining.** chatrio.app sits at ~1% of the niche's organic visits vs. chatroulette.com (44%), emeraldchat.com (25%), etc. This is the aggregate symptom of #2–5 — purely an authority/scale gap closed over time by the backlink + content + AI‑citation work above, not by a code change.
 
