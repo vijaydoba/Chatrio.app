@@ -8270,12 +8270,13 @@ prove that.
             <li>Interest-based matching for better conversations</li>
             <li>Private by design — no stored chat history</li>
             <li>Completely free, no paywalled features</li>
+            <li>Both text and one-tap <a href="/video-chat">video chat</a></li>
           </ul>
         </div>
         <div class="cons">
           <h5>❌ Cons</h5>
           <ul>
-            <li>Text and photo based (no random video roulette)</li>
+            <li>No native app — chat runs in the browser</li>
             <li>Newer brand than the legacy giants</li>
           </ul>
         </div>
@@ -11240,6 +11241,7 @@ prove that.
           <li>Instant — open page, start chatting in seconds</li>
           <li>Works in any browser, mobile or desktop</li>
           <li>Interest matching for better conversations</li>
+          <li>Both <a href="/chat">text</a> and one-tap <a href="/video-chat">video chat</a> — your choice</li>
           <li>No stored chat history, private by design</li>
 
         </ul>
@@ -11247,7 +11249,7 @@ prove that.
       <div class="cons">
         <h5>❌ Cons</h5>
         <ul>
-          <li>Text and photo based (no video roulette)</li>
+          <li>No native mobile app — runs in the browser only</li>
           <li>Smaller user base than legacy platforms</li>
         </ul>
       </div>
@@ -11600,12 +11602,13 @@ prove that.
           <li>Browser-based, works on any device</li>
           <li>Free — no paywalled features</li>
           <li>Private — no chat logs kept</li>
+          <li>Text and one-tap <a href="/video-chat">video chat</a>, your choice</li>
         </ul>
       </div>
       <div class="cons">
         <h5>❌ Cons</h5>
         <ul>
-          <li>Text and photos only (no video roulette)</li>
+          <li>Smaller community than the legacy giants</li>
         </ul>
       </div>
     </div>
