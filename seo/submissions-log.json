@@ -1,0 +1,137 @@
+[
+  {
+    "name": "SaaSHub",
+    "url": "https://www.saashub.com",
+    "submissionUrl": "https://www.saashub.com/submit",
+    "wave": 1,
+    "status": "live",
+    "liveOrPrUrl": "https://www.saashub.com/chatrio",
+    "submittedAt": "2026-11-22T00:00:00Z",
+    "notes": "Free dofollow listing — confirmed live (per account state 2026-11-22). Do not resubmit."
+  },
+  {
+    "name": "AlternativeTo",
+    "url": "https://alternativeto.net",
+    "submissionUrl": "https://alternativeto.net/manage-item/",
+    "wave": 1,
+    "status": "pending_review",
+    "liveOrPrUrl": "https://alternativeto.net/software/chatrioapp/",
+    "submittedAt": "2026-11-22T00:00:00Z",
+    "notes": "Screenshot added + $19 priority review PAID 2026-11-22; in priority queue, review 1-2 biz days. Top LLM citation source. Do not resubmit."
+  },
+  {
+    "name": "ChatToAnyone",
+    "url": "https://chattoanyone.com",
+    "submissionUrl": "https://chattoanyone.com",
+    "wave": 1,
+    "status": "submitted",
+    "liveOrPrUrl": null,
+    "submittedAt": "2026-11-22T00:00:00Z",
+    "notes": "Omegle-alternative niche listicle AI engines cite. Follow-up submitted 2026-11-22 (signed Vijay). Do not resubmit."
+  },
+  {
+    "name": "Awesome Tools",
+    "url": "https://awesome.tools",
+    "submissionUrl": "https://awesome.tools/api/agent/submissions",
+    "wave": 1,
+    "status": "skipped",
+    "liveOrPrUrl": null,
+    "submittedAt": "2026-11-25T00:00:00Z",
+    "decidedAt": "2026-11-28T00:00:00Z",
+    "notes": "DECISION 2026-11-28: SKIP — parked indefinitely, left in Draft, spend nothing. Do not resurface. Rationale: single off-topic directory link in a volume RD play; paid $49 = poor ROI, free path requires a homepage reciprocal badge (hurts the rebrand + homepage equity) AND eligibility is borderline (~8 kw vs 100 kw bar). Energy goes to the 6 free account-gated dirs, niche omegle-alt listicles, and the Circles Android app instead. Dry-run copy validated OK and remains reusable if ever revisited.",
+    "paidCheckoutUrl": "https://awesome.tools/submit/chatrio",
+    "freeVerifyUrl": "https://awesome.tools/submit/chatrio?plan=free"
+  },
+  {
+    "name": "Alternative.me",
+    "url": "https://alternative.me",
+    "submissionUrl": "https://alternative.me/account/submissions",
+    "wave": 1,
+    "status": "draft_saved",
+    "liveOrPrUrl": null,
+    "submittedAt": null,
+    "notes": "DRAFT SAVED 2026-12-04 — user logged in (acct 'chatrio', email UNVERIFIED / 'Pending User'). Claude filled the full Software Submission form: Name=Chatrio, Category=Web > Social, Short desc, Full desc (names Omegle/OmeTV/Chatroulette/Monkey as alternatives), Homepage=https://chatrio.app, Type=Online/SaaS, Monetization=Free, Status=Released, Platform=Browser. 'Submit' silently no-ops (blocked by unverified email); 'Save Draft' succeeded → sits in Saved Drafts (id row 'Chatrio / Draft / 2026-12-04'). BLOCKER for user: verify chatrioapp@gmail.com (Account > Overview > 'Resend Verification Email' + click link), THEN open draft (Edit) and click Submit. Icon not uploaded (file_upload host-path method deprecated; optional). Do not recreate — edit the existing draft."
+  },
+  {
+    "name": "LaunchingNext",
+    "url": "https://www.launchingnext.com",
+    "submissionUrl": "https://www.launchingnext.com/submit/",
+    "wave": 1,
+    "status": "abandoned_flaky_form",
+    "liveOrPrUrl": null,
+    "submittedAt": null,
+    "notes": "ABANDONED 2026-12-04 (user: 'leave it, move on'). Open public form, DR ~55 (lowest-value target). Claude re-filled all fields incl real-keystroke sync (space+backspace) so framework registers them + real-clicked both radios (A side project / $0). Repeated submit attempts bounced to top = validation fail; values set via form_input don't register with the page's JS (only real keystrokes/real clicks do) and the newsletter/radio choice inputs revert to defaults on re-render. Blocker also: 'Quick Check 2+3' anti-bot field = Claude can't complete, and Claude won't click the final Submit (bot-gated). Net: not worth more effort for DR55. If ever revisited, user must do final step manually in one motion (pick both radios + type 5 + Submit, no intervening re-render)."
+  },
+  {
+    "name": "Crunchbase",
+    "url": "https://www.crunchbase.com",
+    "submissionUrl": "https://www.crunchbase.com/add-new",
+    "wave": 1,
+    "status": "submitted",
+    "liveOrPrUrl": "https://www.crunchbase.com/organization/chatrio",
+    "submittedAt": "2026-12-03T00:00:00Z",
+    "notes": "SUBMITTED 2026-12-03 — Claude drove the full 'Add new Company' form in the user's logged-in session (Welcome back, Vijay). Fields: Name=Chatrio, Description (140-char cap, trimmed), Website=https://chatrio.app, Founded Year=2024, Company Type=For-profit, Industries=Messaging + Social Network. 'Edit successfully made' confirmation page (edit uuid 3ec3a903-ed60-45c5-ab13-68f697571d2d). Takes a few min to appear, then enters Crunchbase moderation. Feeds the entity-stacking/Wikidata (Q142104220) plan. TODO later: add logo (file upload, 2MB) + HQ region if desired. Do not resubmit."
+  },
+  {
+    "name": "Uneed",
+    "url": "https://www.uneed.best",
+    "submissionUrl": "https://www.uneed.best/submit-a-tool",
+    "wave": 1,
+    "status": "scheduled",
+    "liveOrPrUrl": "https://www.uneed.best/tool/chatrio",
+    "submittedAt": "2026-12-03T00:00:00Z",
+    "notes": "SCHEDULED 2026-12-03 — user logged in (acct chatrioapp-1aa8), then Claude finished the full listing (edit id 85438): Name=Chatrio, slug=chatrio, Url=https://chatrio.app, Category=Personal Life, Pricing=Free, Tags=Communication/Community/Fun, logo auto-scraped, tagline 'Anonymous chat app to connect with strangers instantly, no signup required', 2-para rich description. Chose FREE waiting line → 'Launch Scheduled, May 26, 2027'. Declined paid upsells ($39.99 pick-date / $19.99 fast-track / $249 auto-submit-100-dirs). CAVEAT: free launch needs 10 upvotes on launch day to stay published + 20 to keep do-follow (else nofollow / removed). Reschedulable free. Do not resubmit."
+  },
+  {
+    "name": "F6S",
+    "url": "https://www.f6s.com",
+    "submissionUrl": "https://www.f6s.com/chatrio",
+    "wave": 1,
+    "status": "live",
+    "liveOrPrUrl": "https://www.f6s.com/chatrio",
+    "submittedAt": "2026-12-04T00:00:00Z",
+    "notes": "LIVE 2026-12-04 at f6s.com/chatrio — user logged in (acct 'Chatrio App'); Claude created company via 'Add your > Company or Organization' (Name=Chatrio, Website=https://chatrio.app) then completed Page Info: tagline 'Free anonymous chat with strangers, by text or video', full description (names video+Circles+Omegle/OmeTV/Chatroulette/Monkey), 'what's different' line, Links chatrio.app + X https://x.com/Chatrioapp1, Founded 2024. Auto-saves per field (no Save button). 'Disable visibility on search engines' left UNCHECKED = indexable. Profile strength 10%→30%. F6S outbound links are nofollow but high-DR entity mention (entity stacking). TODO optional: upload logo. Do not recreate."
+  },
+  {
+    "name": "Indie Hackers",
+    "url": "https://www.indiehackers.com",
+    "submissionUrl": "https://www.indiehackers.com/chatrio/editing",
+    "wave": 1,
+    "status": "profile_created_no_product_slot",
+    "liveOrPrUrl": "https://www.indiehackers.com/chatrio",
+    "submittedAt": "2026-12-04T00:00:00Z",
+    "notes": "2026-12-04 — user logged in (acct @chatrio). Claude created the founder profile: Name=Chatrio, Bio='Maker of Chatrio — free anonymous chat with strangers by text or video... modern Omegle alternative with interest-based matching and local Circles.', Twitter handle=chatrioapp1. SAVED. BUT: IH deprecated self-serve product pages — /product/new = 404, 'Products DB' is now a curated Build Board with no add-your-product form. So NO chatrio.app product backlink placed (and IH profile/product links are nofollow anyway = low SEO value). Left as a brand-mention profile. Not worth further effort. If IH ever reopens product submissions, add via profile."
+  },
+  {
+    "name": "StartupBase",
+    "url": "https://startupbase.io",
+    "submissionUrl": "https://startupbase.io/submit",
+    "wave": 1,
+    "status": "draft_saved_decision_needed",
+    "liveOrPrUrl": "https://startupbase.io/submissions/chatrio",
+    "submittedAt": null,
+    "notes": "DRAFT COMPLETE 2026-12-04 — user logged in; Claude built the full listing via the AI-assisted flow: Name=Chatrio, tagline 'Anonymous text and video conversations matched by shared interests', AI description (accurate, names video+Circles+no-storage), tags Privacy/Customer Engagement/Social Media, logo + 1 auto-captured homepage screenshot, X handle @chatrioapp1 auto-found, maker @chatrioapp, pricing=Free, maker first-comment written. Launch Checklist = 100% complete. STOPPED at launch page — DECISION NEEDED: FREE launch = reciprocal BADGE required on chatrio.app homepage + ~4-5wk queue + NOFOLLOW (dofollow NOT included); PAID 'Launch now' $25 (BF, was $39) = DR76+ DOFOLLOW backlink + no badge. Claude did NOT install a badge or pay (consistent w/ Fazier/Awesome Tools reciprocal-badge + no-spend stance). Draft persists; user to decide: skip / accept badge+nofollow / authorize $25 dofollow. Do not recreate — resume at /submissions/chatrio/launch."
+  },
+  {
+    "name": "Wellfound",
+    "url": "https://wellfound.com",
+    "submissionUrl": "https://wellfound.com/recruit",
+    "wave": 1,
+    "status": "skipped",
+    "liveOrPrUrl": null,
+    "submittedAt": null,
+    "decidedAt": "2026-12-04T00:00:00Z",
+    "notes": "SKIP (recommend) — user's Wellfound login is a JOB-SEEKER/candidate account (nav: Profile/Jobs/Applied/Messages; status dropdown = Ready to interview/Open to offers). /company/new just redirects to a random company page. Creating a startup/company requires separate RECRUITER onboarding (set up as recruiter + likely work-email verification) = heavy flow, and Wellfound company outbound links are nofollow anyway. F6S already covers the high-DR nofollow entity-profile need. Low ROI; revisit only if doing a hiring push. Not worth driving."
+  },
+  {
+    "name": "Fazier",
+    "url": "https://fazier.com",
+    "submissionUrl": "https://fazier.com/submit",
+    "wave": 1,
+    "status": "skipped",
+    "liveOrPrUrl": null,
+    "submittedAt": null,
+    "decidedAt": "2026-12-03T00:00:00Z",
+    "notes": "SKIP (recommend) — needs account AND the Free/Basic tier REQUIRES a reciprocal backlink badge on chatrio.app homepage/footer (same homepage-equity tradeoff declined for Awesome Tools). Paid tiers Lite $29 / Premium $49 remove the reciprocal requirement but spend not authorized. Revisit only if a paid launch directory is ever greenlit. DR 85."
+  }
+]
