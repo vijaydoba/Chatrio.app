@@ -8,6 +8,8 @@ export type Post = {
   excerpt: string;
   thumbnail: string;
   date: string;
+  /** Optional ISO date of a genuine content refresh. Drives schema dateModified; only set when the post was really updated. */
+  updated?: string;
   category:
     | "Love"
     | "Romance"
@@ -618,6 +620,7 @@ export const POSTS: Post[] = [
     excerpt: "India's best free anonymous chat app for 2026 — talk to strangers with no account, no phone number, and no sign-up. See why millions choose Chatrio and start chatting now.",
     thumbnail: "/images/hero-best-anonymous-chat-app-india-2025.png",
     date: "2026-06-13",
+    updated: "2026-12-10",
     category: "Chat & Connection",
   },
 
@@ -629,6 +632,7 @@ export const POSTS: Post[] = [
       "Omegle shut down in November 2023. So can you still use it? Here's exactly what happened, whether any version still works, and the best alternatives live right now.",
     thumbnail: "/images/hero-can-you-still-use-omegle-2025.png",
     date: "2026-06-14",
+    updated: "2026-12-10",
     category: "Chat & Connection",
   },
 
@@ -639,6 +643,7 @@ export const POSTS: Post[] = [
       "El mejor chat anónimo gratis para México, Colombia y España en 2026. Habla con desconocidos al instante — sin registro, sin número de teléfono y sin descargar nada.",
     thumbnail: "/images/hero-best-anonymous-chat-latin-america-2025.png",
     date: "2026-06-14",
+    updated: "2026-12-10",
     category: "Chat & Connection",
   },
 
@@ -952,6 +957,7 @@ export const POSTS: Post[] = [
     excerpt: "Everything you need to know about Chatrio — what it is, how it works, who it's for, and whether it's actually worth using. An honest 2026 review with no fluff.",
     thumbnail: "/images/hero-chatrio-review-2026-anonymous-chat-guide.png",
     date: "2026-06-26",
+    updated: "2026-12-10",
     category: "Chat & Connection",
   },
 
@@ -979,6 +985,7 @@ export const POSTS: Post[] = [
     excerpt: "Most of your online time is on your phone — so which anonymous chat works best on mobile in 2026? Here's what to use, and why a browser app beats a native download.",
     thumbnail: "/images/hero-best-anonymous-chat-app-for-mobile-2026.png",
     date: "2026-06-26",
+    updated: "2026-12-10",
     category: "Chat & Connection",
   },
 
@@ -1250,6 +1257,7 @@ export const POSTS: Post[] = [
       "Looking for the best free anonymous chat app in Nigeria? Compare the top platforms for Lagos, Abuja, and Port Harcourt users — no account, no phone number, and how to avoid romance-scam red flags.",
     thumbnail: "/images/hero-best-anonymous-chat-app-nigeria-2026.png",
     date: "2026-09-07",
+    updated: "2026-12-10",
     category: "Chat & Connection",
   },
   {
@@ -1259,6 +1267,7 @@ export const POSTS: Post[] = [
       "The best free anonymous chat app for Bangladeshi users in 2026 — works on a limited data pack, needs no phone number, and connects you with real people from Dhaka to Chattogram in seconds.",
     thumbnail: "/images/hero-best-anonymous-chat-app-bangladesh-2026.png",
     date: "2026-09-07",
+    updated: "2026-12-10",
     category: "Chat & Connection",
   },
   {

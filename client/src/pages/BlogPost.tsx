@@ -199,7 +199,7 @@ export default function BlogPost() {
             "height": post.thumbnail ? 630 : 512
           },
           "datePublished": post.date,
-          "dateModified": post.date,
+          "dateModified": post.updated || post.date,
           "url": canonicalUrl,
           "author": {
             "@type": "Person",

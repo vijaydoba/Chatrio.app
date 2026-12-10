@@ -3361,7 +3361,7 @@ Indian users.
 <p>
 Yes — Holla, Azar, and OmeTV all have large Indian user bases and support random video matching, some
 with real-time translation. Just remember video chat uses far more data than text, so on a limited
-plan a text platform like Chatrio is more economical.
+plan a text platform like Chatrio is more economical — though Chatrio also offers free <a href="/video-chat">random video chat</a> when you do want to see who you are talking to.
 </p>
 
 <h3>Are random chat apps safe to use in India?</h3>
@@ -4540,7 +4540,7 @@ prove that.
 
       <h3>🏆 1. Chatrio — Best Overall for Indian Users</h3>
       <p>
-        Chatrio is browser-based, mobile-first, and requires no account, phone number, or app download. Interest-based matching lets a conversation start around topics such as cricket, films, technology, relationships, or language practice.
+        Chatrio is browser-based, mobile-first, and requires no account, phone number, or app download. Interest-based matching lets a conversation start around topics such as cricket, films, technology, relationships, or language practice. It defaults to text, and you can switch to <a href="/video-chat">live video chat</a> in a single tap.
       </p>
 
       <div class="pros-cons">
@@ -4815,7 +4815,8 @@ prove that.
         Chatrio is a modern alternative to Omegle's text mode in 2026.
         No account required. No phone number. No personal information of any kind.
         You open the site at <strong>chatrio.app</strong>, optionally pick a display name and interests,
-        and you're matched with a real person within seconds.
+        and you're matched with a real person within seconds. Omegle had a video mode too, and Chatrio covers it with
+        <a href="/video-chat">random video chat with strangers</a> when you want face-to-face instead of text.
       </p>
       <ul>
         <li>Interest-based matching — find people who share your topics</li>
@@ -4961,7 +4962,8 @@ prove that.
       <p>
         Chatrio is the top recommendation for users in Mexico, Colombia, Spain, Ecuador, and the wider
         Spanish-speaking world. No registration, no phone number, no email. Open <strong>chatrio.app</strong>
-        in any browser on any device and you're talking to a real person in under 60 seconds.
+        in any browser on any device and you're talking to a real person in under 60 seconds. Start with text or
+        <a href="/video-chat">jump into video chat</a> — no download either way.
       </p>
       <ul>
         <li>Works perfectly on Android and iPhone browsers — no app download needed</li>
@@ -8545,7 +8547,7 @@ prove that.
         <li><strong>Moderated communities:</strong> Platforms with active moderation and easy reporting remove bad actors faster.</li>
       </ul>
       <p>
-        With Chatrio there's no account, no phone number, and no stored history — and because it's text and photo based, you control exactly what you share and when.
+        With Chatrio there's no account, no phone number, and no stored history — and because it defaults to text and photos, you control exactly what you share and when.
       </p>
 
       <h2 id="safety-rules">Safety Rules That Actually Work</h2>
@@ -8618,7 +8620,7 @@ prove that.
       <p>
         Chatrio is a <strong>free, anonymous, browser-based chat app</strong> that pairs you with a random stranger for a private one-on-one conversation.
         No account, no email, no phone number, no app download. You open it, pick a nickname (or stay "Stranger"), choose your interests, and you're
-        matched with a real person in seconds. When the chat ends, the conversation is gone — nothing is saved or linked to you.
+        matched with a real person in seconds. You can keep it to text or switch to <a href="/video-chat">one-tap video chat</a> if you'd rather talk face to face. When the chat ends, the conversation is gone — nothing is saved or linked to you.
       </p>
       <p>
         It fills the gap left by Omegle, which shut down in November 2023 after 14 years. The core promise is the same — meet a stranger instantly,
@@ -8734,7 +8736,7 @@ prove that.
       <p>It's the closest thing to what Omegle was at its best — instant, free, no sign-up, real strangers. Chatrio adds interest-based matching and better moderation, which most Omegle users consider an improvement.</p>
 
       <h3>Does Chatrio have video chat?</h3>
-      <p>Not currently. Chatrio is text and photo based. This is partly by design — text-first chat is safer and often leads to deeper conversations than random video.</p>
+      <p>Yes. Chatrio has <a href="/video-chat">random video chat</a>, so you can switch from text to face-to-face in one tap. Text is still the default — text-first chat is safer and often leads to deeper conversations — but video is there whenever you want it.</p>
 
       <h3>What countries is Chatrio available in?</h3>
       <p>Chatrio works worldwide in any browser. It has especially large user communities in India, the United States, the UK, Canada, Mexico, and Australia.</p>
@@ -9020,8 +9022,8 @@ prove that.
       <h3>🏆 1. Chatrio — Best Overall for Mobile</h3>
       <p>
         Chatrio was designed mobile-first from the start. It loads fast on 4G and most 3G connections, works in any mobile browser
-        (Chrome, Safari, Firefox, Samsung Internet), needs no download, and uses almost no storage. Because it's text and photo based,
-        there's no video stream draining your data plan.
+        (Chrome, Safari, Firefox, Samsung Internet), needs no download, and uses almost no storage. Chats default to text and photos,
+        so nothing drains your data plan unless you choose <a href="/video-chat">video chat</a>.
       </p>
       <ul>
         <li>No download from App Store or Play Store</li>
@@ -9073,7 +9075,7 @@ prove that.
       <p>Chatrio in Chrome or any Android browser. Works on any Android device, no Play Store download needed, no app permissions requested.</p>
 
       <h3>Does anonymous chat use a lot of mobile data?</h3>
-      <p>Chatrio is text and photo based, so data usage is very low — suitable for users with limited mobile data plans. Video chat apps use far more.</p>
+      <p>By default Chatrio is text and photo based, so data usage is very low — suitable for users with limited mobile data plans. Video is there when you want it and uses more data, so you stay in control of what your plan spends.</p>
 
       <h3>Is there an anonymous chat app with no sign-up on mobile?</h3>
       <p>Yes — Chatrio requires no account, no email, and no phone number on any device, including mobile. Open it in your browser and you're chatting immediately.</p>
@@ -13427,7 +13429,7 @@ prove that.
 
       <h3>🏆 1. Chatrio — Best Overall</h3>
       <p>
-        Chatrio runs entirely in the mobile browser, needs no download and no phone number, and matches by shared interests — music, football, faith, relationships, or "just gist" (casual talk). That makes it easy to start a conversation with common ground instead of an awkward blank opener.
+        Chatrio runs entirely in the mobile browser, needs no download and no phone number, and matches by shared interests — music, football, faith, relationships, or "just gist" (casual talk). That makes it easy to start a conversation with common ground instead of an awkward blank opener. Text is the default, and one tap switches to <a href="/video-chat">free video chat with strangers</a>.
       </p>
 
       <div class="pros-cons">
@@ -13571,7 +13573,7 @@ prove that.
       <h2 id="top-apps-bd">Top Anonymous Chat Apps for Bangladeshi Users</h2>
 
       <h3>🏆 1. Chatrio — Best for Low-Data Browsing</h3>
-      <p>Text-based and browser-only, Chatrio is built for exactly this constraint: no app to install, no video defaulting on, and pages that load fast even on a 2G/3G fallback.</p>
+      <p>Browser-only and text-first, Chatrio is built for exactly this constraint: no app to install, <a href="/video-chat">video</a> stays off until you choose it, and pages load fast even on a 2G/3G fallback.</p>
 
       <div class="pros-cons">
         <div class="pros">
