@@ -158,6 +158,10 @@ const faqs = [
     a: "Yes. Chatrio lets you talk to strangers online free — no sign-up, no app, and no payment. Just set a nickname, pick your interests, and hit New Chat to connect with someone new instantly.",
   },
   {
+    q: "What's the best free place to chat online?",
+    a: "The best free place to chat online is one that needs no sign-up, no app, and no payment. Chatrio is exactly that — open it in any browser, pick a nickname and a few interests, and you're matched with a stranger in seconds, by text or one-tap video. Nothing is stored, and there's no account to create.",
+  },
+  {
     q: "Is Chatrio a free online chat website?",
     a: "Yes. Chatrio is a free online chat website that runs in any browser — no registration, no app, and no account. Open the site and chat with strangers online in seconds, by text or video, with nothing stored.",
   },
