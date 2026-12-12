@@ -616,7 +616,7 @@ export const POST_CONTENT: Record<string, string> = {
 
       <h2 id="what-we-saw">What Running One Actually Showed Us</h2>
       <p>
-        The clearest evidence for all of this wasn't in a study — it was in our own roadmap. We built Chatrio for people who want connection but don't want to meet face-to-face: a simple, text-first way to match two strangers and let them talk, with video only if they choose it. Then we watched what people asked for next. And almost everything they wanted pulled in one direction: not <em>more anonymity</em>, but ways to come back to the same person.
+        The clearest evidence for all of this wasn't in a study — it was in our own roadmap. We built Chatrio for people who want connection but don't want to meet face-to-face: a simple, text-first way to match two strangers and let them talk, with <a href="/video-chat">video only if they choose it</a>. Then we watched what people asked for next. And almost everything they wanted pulled in one direction: not <em>more anonymity</em>, but ways to come back to the same person.
       </p>
       <ul>
         <li>A way to add someone as a <strong>friend</strong> after a good conversation.</li>
@@ -6878,7 +6878,7 @@ prove that.
         Before meeting in person, take a few minutes to confirm you are dealing with a real person:
       </p>
       <ul>
-        <li><strong>Video call first.</strong> A brief video call confirms they look like their photos and are who they claim to be. Anyone who refuses every video call is a yellow flag.</li>
+        <li><strong>Video call first.</strong> A brief <a href="/video-chat">video call</a> confirms they look like their photos and are who they claim to be. Anyone who refuses every video call is a yellow flag.</li>
         <li><strong>Reverse image search their photos.</strong> Right-click any photo they have shared and search — this reveals if the images are stolen from elsewhere online.</li>
         <li><strong>Search their name and workplace.</strong> Basic social media and LinkedIn checks are normal and expected in 2026.</li>
         <li><strong>Trust your instincts.</strong> If something feels constructed or inconsistent, it probably is.</li>
@@ -12351,7 +12351,7 @@ prove that.
     <h2 id="faq">Frequently Asked Questions</h2>
 
     <h3>Is voice chat with a stranger safer than video chat?</h3>
-    <p>Generally yes, in the sense that it reveals less identifying visual information — no face, no room, no location cues from a background. It isn't risk-free, so the same caution about sharing personal details still applies.</p>
+    <p>Generally yes, in the sense that it reveals less identifying visual information — no face, no room, no location cues from a background. It isn't risk-free, so the same caution about sharing personal details still applies. If you'd rather see who you're talking to, <a href="/video-chat">random video chat</a> is the opposite trade-off.</p>
 
     <h3>Can someone identify me just from my voice?</h3>
     <p>Not directly, but accents, background sounds, or names said nearby can narrow things down more than people expect. Keep calls in a neutral, private space and avoid stating identifying details out loud.</p>

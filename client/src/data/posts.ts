@@ -210,6 +210,7 @@ export const POSTS: Post[] = [
       "Two years running an anonymous chat platform taught us the real pattern — it isn't dangerous the way you fear, or as trivial as you assume.",
     thumbnail: "/images/hero-the-truth-about-anonymous-chat-with-strangers.png",
     date: "2026-11-12",
+    updated: "2026-12-12",
     category: "Chat & Connection",
   },
   {
@@ -767,6 +768,7 @@ export const POSTS: Post[] = [
     excerpt: "Meeting someone online and wanting to take it further is exciting — and increasingly common. Here is how to move from digital connection to real-world relationship safely and successfully.",
     thumbnail: "/images/hero-how-to-date-someone-you-met-online-safely.png",
     date: "2026-06-18",
+    updated: "2026-12-12",
     category: "Dating",
   },
 
@@ -1208,6 +1210,7 @@ export const POSTS: Post[] = [
       "Voice-only conversations with strangers hit differently than text or video ever will. Here's when voice chat actually works better, how it compares, and how to do it safely.",
     thumbnail: "/images/hero-voice-chat-with-strangers-guide-2026.png",
     date: "2026-07-22",
+    updated: "2026-12-12",
     category: "Chat & Connection",
   },
   // ── PSYCHOLOGY / "WHAT IS X" CLUSTER (2026-08-06) ──────
