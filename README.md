@@ -64,6 +64,19 @@ Full send/reply log in `seo/outreach-batch-2026-11-29.md`. Also tracked in the A
 
 > **Note:** the AMP web‑stories layer (455 generated stories) was retired entirely in July 2026 to resolve a Google AdSense "scaled content" flag. Old `/stories/*` and `/web-stories/*` URLs return 410; do not re‑add templated story content. Search Console prefix‑removal requests were also submitted for both paths on 2026‑07‑22 to speed up de‑indexing of the already‑410'd URLs.
 
+### Chat games, Passport & location reveal (2026‑12 — built locally, not yet deployed)
+
+A set of TwoStrangers‑style additions to text chat (`/chat`), built and verified against a **local** backend. **Not yet shipped to production** — the server additions (geoip country/distance in `partner_found`, the `game_event` relay) must be applied to the live `chatrio-auth-api` for the location + games features to work there, so a frontend‑only deploy would leave them inert. New client modules live under `client/src/components/` plus `client/src/{premium,passport}.ts`.
+
+- **Location reveal** — on match, each side sees the *other's* real country + distance ("🇫🇷 France · ~5,400 mi away"), derived from their IP on the server via `geoip-lite` (adds `country`/`countryCode`/`countryFlag`/`countryLl`/`distanceMi` to `partner_found`). No country‑picking — it's automatic from IP; `geoNaturalEarth1` dev‑fallback assigns a stable country per socket for localhost testing (never in production).
+- **In‑chat games** — 10 real two‑player games (Tic‑Tac‑Toe, Connect Four, Rock‑Paper‑Scissors, Last Pebble/Nim, Number Hunt, Pair Hunt/memory, Darts, Hidden Fleet/Battleship, Fork in the Road, Scale It). Invite/accept, then lockstep play synced over a single server `game_event` relay (parity‑derived state, no server game logic). The board docks non‑blocking so both players keep chatting while playing. Adding a game = one registry entry in `components/ChatGames.tsx`.
+- **Passport** — collect a flag for every country you meet, plotted on a real `d3-geo` (Natural Earth) world map built from `world-atlas` coastlines, with chat/streak stats and 18 achievements. State is client‑side in `localStorage` (`metCountries`, `passportStats`, `passportGames`).
+- **Interests popup** — a fixed‑category interest picker (pick up to 5), replacing the inline chips; `set_topics` now carries the chosen category ids.
+- **Plus tier scaffolding** — a premium‑feature layer (`premium.ts`), currently **unlocked free for everyone** via `PLUS_FREE_FOR_ALL = true` (flip to re‑enable gating). Nothing charges — the "upgrade" is a demo unlock. Keeps the "core chat is free" positioning intact.
+- **Premium polish** — a consistent inline‑SVG icon set (`components/icons.tsx`) replacing emoji‑as‑icons across the chat chrome and game picker.
+
+New client deps: `d3-geo`, `topojson-client`, `world-atlas`. New server dep: `geoip-lite`.
+
 ---
 
 ## Tech Stack

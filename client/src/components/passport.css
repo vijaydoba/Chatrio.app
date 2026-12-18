@@ -1,0 +1,186 @@
+/* ═══ Passport — flag collection, stats, achievements. Uses the .plus-overlay
+   shell + defined App.css tokens, brand pink/rose accents. ═══ */
+.passport-modal {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: var(--card-solid, #0f141a);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 20px 20px 22px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+  animation: plus-rise 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.passport-modal .region-sheet-head { margin-bottom: 14px; }
+.passport-modal .region-sheet-head .plus-close { position: static; }
+
+/* world map — faint graticule + glowing dots at real coords */
+.pp-map {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(236, 72, 153, 0.08), transparent 70%),
+    var(--bg);
+  margin-bottom: 14px;
+}
+.pp-world { display: block; width: 100%; height: 100%; color: rgba(148, 163, 184, 0.45); }
+.pp-world-pin {
+  fill: #ec4899;
+  filter: drop-shadow(0 0 2.5px rgba(236, 72, 153, 0.95));
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pp-pop 0.45s cubic-bezier(0.2, 0.9, 0.2, 1.2);
+}
+.pp-world-halo {
+  fill: rgba(236, 72, 153, 0.28);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pp-halo 2.4s ease-in-out infinite;
+}
+@keyframes pp-pop { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes pp-halo { 0%, 100% { transform: scale(1); opacity: 0.55; } 50% { transform: scale(1.5); opacity: 0.15; } }
+.pp-map-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 28px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.pp-flags-big { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+.pp-fineprint { margin-top: 14px; font-size: 11px; color: var(--muted); text-align: center; }
+.pp-ach-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.pp-ach-row { display: flex; align-items: center; gap: 8px; margin-top: 7px; }
+.pp-ach-row .pp-ach-bar { flex: 1; margin: 0; }
+.pp-ach-count { font-size: 11px; color: var(--muted); font-weight: 600; white-space: nowrap; }
+@media (max-width: 480px) { .pp-ach-grid { grid-template-columns: 1fr; } }
+
+/* progress */
+.pp-progress {
+  padding: 16px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(236, 72, 153, 0.12), rgba(244, 63, 94, 0.08));
+  border: 1px solid var(--border);
+  margin-bottom: 12px;
+}
+.pp-flags-big { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+.pp-flags-big b { font-size: 30px; font-weight: 800; color: var(--text); }
+.pp-flags-big > span { font-size: 14px; color: var(--muted); }
+.pp-pct {
+  margin-left: auto;
+  font-size: 11px !important;
+  font-weight: 700;
+  color: #ec4899 !important;
+  background: rgba(236, 72, 153, 0.14);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+.pp-bar {
+  margin-top: 12px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--bg);
+  overflow: hidden;
+}
+.pp-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ec4899, #f43f5e);
+  transition: width 0.4s ease;
+}
+
+/* stats */
+.pp-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
+.pp-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 11px 8px;
+  border-radius: 13px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  text-align: center;
+}
+.pp-stat b { font-size: 19px; font-weight: 800; color: var(--text); }
+.pp-stat-of { font-size: 11px; font-weight: 600; color: var(--muted); }
+.pp-stat > span { font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.3px; }
+
+/* tabs */
+.pp-tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+.pp-tab {
+  flex: 1;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.pp-tab.on { border-color: var(--primary, #db2777); color: var(--text); background: rgba(236, 72, 153, 0.08); }
+.pp-tab-n {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(236, 72, 153, 0.16);
+  color: #ec4899;
+}
+
+/* flags grid */
+.pp-flag-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; }
+.pp-flag {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 11px 6px;
+  border-radius: 13px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+.pp-flag-emoji { font-size: 26px; line-height: 1; }
+.pp-flag-name { font-size: 10.5px; color: var(--muted); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.pp-empty { padding: 26px 16px; text-align: center; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+
+/* achievements */
+.pp-ach-list { display: flex; flex-direction: column; gap: 9px; }
+.pp-ach { display: flex; gap: 11px; align-items: flex-start; padding: 11px; border-radius: 13px; border: 1px solid var(--border); background: var(--bg); }
+.pp-ach.done { border-color: rgba(236, 72, 153, 0.4); background: rgba(236, 72, 153, 0.06); }
+.pp-ach-badge {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--muted);
+  border: 2px dashed var(--border);
+}
+.pp-ach.done .pp-ach-badge { color: #fff; background: linear-gradient(135deg, #ec4899, #f43f5e); border: none; }
+.pp-ach-body { flex: 1; min-width: 0; }
+.pp-ach-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.pp-ach-top b { font-size: 14px; color: var(--text); }
+.pp-ach-top span { font-size: 12px; color: var(--muted); font-weight: 600; }
+.pp-ach-desc { font-size: 12px; color: var(--muted); margin-top: 1px; }
+.pp-ach-bar { margin-top: 7px; height: 5px; border-radius: 999px; background: var(--card-solid, #0f141a); overflow: hidden; }
+.pp-ach-bar > span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #ec4899, #f43f5e); }

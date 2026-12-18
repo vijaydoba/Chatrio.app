@@ -228,6 +228,10 @@
   align-items: center;
   justify-content: center;
 }
+/* The .friends-lp-section a rule recolors links to rose; keep the primary CTA
+   white on its pink gradient so the label stays readable. */
+.friends-lp-cta-row .circles-btn-primary { color: #fff; }
+.friends-lp-cta-row .friends-lp-ghost-btn { color: var(--text); }
 .friends-lp-ghost-btn {
   padding: 11px 20px;
   border-radius: 999px;

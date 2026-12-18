@@ -10,7 +10,15 @@ import { SOCKET_URL } from "./config";
 import { useKeyboardViewport } from "./useKeyboardViewport";
 import { createVideoCall, VideoCallController, VideoState } from "./videoChat";
 import { trackChatStart, trackMatchFound, trackFirstMessage } from "./analytics";
+import { usePlus, PLUS_FREE_FOR_ALL } from "./premium";
+import { PlusModal } from "./components/PlusUI";
+import ChatGames from "./components/ChatGames";
+import Passport from "./components/Passport";
+import InterestsModal, { INTERESTS } from "./components/InterestsModal";
+import { IconGamepad, IconGlobe, IconSliders, IconStar } from "./components/icons";
+import { recordChat, recordChatDuration } from "./passport";
 import "./App.css";
+import "./plus.css";
 
 type MsgStatus = "sending" | "sent" | "delivered";
 type Mode = "idle" | "waiting" | "connected" | "friend_left";
@@ -27,20 +35,10 @@ type Message = {
   kind?: "user" | "system";
 };
 
-const ALL_TOPICS = [
-  "music", "gaming", "coding", "movies", "sports",
-  "travel", "food", "books", "art", "fitness",
-];
-
 const VIDEO_SIGNAL_EVENTS = [
   "video_invite", "video_accept", "video_decline", "video_cancel",
   "video_offer", "video_answer", "video_ice_candidate", "video_end",
 ];
-
-const TOPIC_EMOJIS: Record<string, string> = {
-  music: "🎵", gaming: "🎮", coding: "💻", movies: "🎬", sports: "⚽",
-  travel: "✈️", food: "🍕", books: "📚", art: "🎨", fitness: "💪",
-};
 
 type ChatProps = {
   theme: Theme;
@@ -90,6 +88,18 @@ export default function Chat({ theme, setTheme, soundOn, setSoundOn }: ChatProps
   const [chatBg, setChatBg] = useState(() => localStorage.getItem("chatBg") || "default");
   const [skipConfirm, setSkipConfirm] = useState(false);
   const [matched, setMatched] = useState(false);
+
+  // ── Chatrio Plus (premium) ──
+  const [plus, setPlus] = usePlus();
+  const [showPlus, setShowPlus] = useState(false);
+  const [showPassport, setShowPassport] = useState(false);
+  const [priority, setPriority] = useState<boolean>(() => localStorage.getItem("chatPriority") === "1");
+  const [showGames, setShowGames] = useState(false);
+  const [showInterests, setShowInterests] = useState(false);
+  // Partner geo only renders when the matching server actually sends it on
+  // partner_found; it is never fabricated client-side.
+  const [partnerGeo, setPartnerGeo] = useState<{ country?: string; flag?: string; distanceMi?: number } | null>(null);
+
   const matchTimerRef = useRef<number | null>(null);
   const menuRef = useRef<HTMLDivElement | null>(null);
   // Guards first_message_sent so it fires once per pairing; reset on each match.
@@ -225,8 +235,23 @@ export default function Chat({ theme, setTheme, soundOn, setSoundOn }: ChatProps
     localStorage.setItem("topics", JSON.stringify(selectedTopics));
   }, [selectedTopics]);
 
+  // Plus prefs persistence
+  useEffect(() => { localStorage.setItem("chatPriority", priority ? "1" : "0"); }, [priority]);
+
   useEffect(() => {
     modeRef.current = mode;
+  }, [mode]);
+
+  // Track how long each chat lasts so the "Long talk" (15-min) Passport
+  // achievement can tell when someone really settled into a conversation.
+  const connectedAtRef = useRef<number>(0);
+  useEffect(() => {
+    if (mode === "connected") {
+      connectedAtRef.current = Date.now();
+    } else if (connectedAtRef.current) {
+      recordChatDuration((Date.now() - connectedAtRef.current) / 1000);
+      connectedAtRef.current = 0;
+    }
   }, [mode]);
 
   // WhatsApp/Instagram: Auto-focus input when connected, blur when disconnected
@@ -254,6 +279,9 @@ export default function Chat({ theme, setTheme, soundOn, setSoundOn }: ChatProps
       socket.emit("set_topics", { topics: selectedTopics });
       socket.emit("set_gender", { gender: myGender });
       socket.emit("set_gender_pref", { pref: genderPref });
+      // Priority-matching hint — the current chatrio-server ignores unknown
+      // events, so this is a safe no-op until priority queueing is added there.
+      socket.emit("set_priority", { priority });
       if (modeRef.current === "waiting") {
         socket.emit("ready_to_chat");
       }
@@ -262,12 +290,16 @@ export default function Chat({ theme, setTheme, soundOn, setSoundOn }: ChatProps
     socket.on("idle", () => resetChat("idle"));
     socket.on("waiting", () => resetChat("waiting"));
 
-    socket.on("partner_found", ({ partner, partnerId: pid }) => {
+    socket.on("partner_found", ({ partner, partnerId: pid, country, countryCode, countryFlag, countryLl, distanceMi }) => {
       const name = partner || "Stranger";
       trackMatchFound("text");
       sentFirstMsgRef.current = false;
       setPartnerName(name);
       setPartnerId(pid || "");
+      // Mutual reveal — the server sends each side the OTHER's real location
+      // (country + how far away), derived from their IP. No country-picking.
+      setPartnerGeo(country ? { country, flag: countryFlag, distanceMi } : null);
+      if (countryCode) recordMetCountry(countryCode, country, countryFlag, countryLl);
       setHadChat(true);
       setMessages([]);
       setPartnerTyping(false);
@@ -278,7 +310,12 @@ export default function Chat({ theme, setTheme, soundOn, setSoundOn }: ChatProps
         matchTimerRef.current = null;
         setMatched(false);
         setMode("connected");
-        pushSystem(`You're now connected with ${name}.`);
+        const dist = distanceMi ? ` · ~${distanceMi.toLocaleString()} mi away` : "";
+        pushSystem(
+          country
+            ? `You're connected with ${name} from ${countryFlag ? countryFlag + " " : ""}${country}${dist}. Say hi! 👋`
+            : `You're now connected with ${name}.`
+        );
       }, 1100);
     });
 
@@ -389,6 +426,21 @@ export default function Chat({ theme, setTheme, soundOn, setSoundOn }: ChatProps
     addMessage({ author: "System", text, ts: Date.now(), kind: "system" });
   };
 
+  // Remember every country we've been matched with — seeds the Passport
+  // (flag-collection) feature. Keyed by ISO code so each country counts once.
+  const recordMetCountry = (code: string, name?: string, flag?: string, ll?: [number, number]) => {
+    try {
+      const map = JSON.parse(localStorage.getItem("metCountries") || "{}");
+      if (!map[code]) {
+        map[code] = { name, flag, ll, firstMet: Date.now() };
+        localStorage.setItem("metCountries", JSON.stringify(map));
+        window.dispatchEvent(new Event("passport-change")); // live-update Passport
+      }
+    } catch {
+      /* storage unavailable — skip */
+    }
+  };
+
   const applyName = () => {
     const cleaned = sanitizeUsername(nameDraft).trim();
     if (cleaned.length < 2) {
@@ -405,13 +457,20 @@ export default function Chat({ theme, setTheme, soundOn, setSoundOn }: ChatProps
 
   const toggleTopic = (t: string) => {
     if (mode === "connected") return;
-    const next = selectedTopics.includes(t)
-      ? selectedTopics.filter((x) => x !== t)
-      : [...selectedTopics, t];
+    const has = selectedTopics.includes(t);
+    if (!has && selectedTopics.length >= 5) return; // pick up to 5 interests
+    const next = has ? selectedTopics.filter((x) => x !== t) : [...selectedTopics, t];
     setSelectedTopics(next);
     socketRef.current?.emit("set_topics", { topics: next });
-    pushSystem(`Interests updated: #${next.join(" #") || "none"}.`);
   };
+  const clearInterests = () => {
+    setSelectedTopics([]);
+    socketRef.current?.emit("set_topics", { topics: [] });
+  };
+
+  // ── Priority + games ──
+  const togglePriority = () => { if (!plus) { setShowPlus(true); return; } setPriority((p) => !p); };
+  const openGames = () => { if (!plus) { setShowPlus(true); return; } setShowGames(true); };
 
   const startNewChat = () => {
     if (mode === "waiting" || mode === "connected") return;
@@ -423,6 +482,7 @@ export default function Chat({ theme, setTheme, soundOn, setSoundOn }: ChatProps
     socketRef.current.emit("set_topics", { topics: selectedTopics });
     socketRef.current.emit("set_gender", { gender: myGender });
     socketRef.current.emit("set_gender_pref", { pref: genderPref });
+    socketRef.current.emit("set_priority", { priority });
     socketRef.current.emit("ready_to_chat");
     setMode("waiting");
     trackChatStart();
@@ -485,6 +545,7 @@ export default function Chat({ theme, setTheme, soundOn, setSoundOn }: ChatProps
     if (sentFirstMsgRef.current) return;
     sentFirstMsgRef.current = true;
     trackFirstMessage("text");
+    recordChat(); // counts a real chat + rolls the Passport day streak
   };
 
   const sendMessage = () => {
@@ -740,7 +801,17 @@ export default function Chat({ theme, setTheme, soundOn, setSoundOn }: ChatProps
             <div className="tg-center">
               <div className="tg-name">{partnerName}</div>
               <div className="tg-sub">
-                {partnerTyping ? "typing…" : "online"}
+                {partnerTyping
+                  ? "typing…"
+                  : partnerGeo?.country
+                  ? (
+                    <span className="tg-geo">
+                      {partnerGeo.flag ? `${partnerGeo.flag} ` : "📍 "}
+                      {partnerGeo.country}
+                      {partnerGeo.distanceMi ? ` · ~${partnerGeo.distanceMi.toLocaleString()} mi away` : ""}
+                    </span>
+                  )
+                  : "online"}
               </div>
             </div>
           </div>
@@ -878,6 +949,15 @@ export default function Chat({ theme, setTheme, soundOn, setSoundOn }: ChatProps
             <h2 className="lobby-title">Meet someone new</h2>
             <p className="lobby-sub">Anonymous · Instant · Real</p>
             <div className="lobby-online"><OnlineNowBadge /></div>
+            <button className="passport-entry" onClick={() => setShowPassport(true)}>
+              <span className="passport-entry-ico"><IconGlobe /></span> Passport
+            </button>
+            {!PLUS_FREE_FOR_ALL && (
+              <button className={`plus-entry${plus ? " on" : ""}`} onClick={() => setShowPlus(true)}>
+                <span className="plus-entry-ico">✦</span>
+                {plus ? "Chatrio Plus active" : "Get Chatrio Plus"}
+              </button>
+            )}
           </div>
 
           <div className="lobby-card">
@@ -940,20 +1020,27 @@ export default function Chat({ theme, setTheme, soundOn, setSoundOn }: ChatProps
             </div>
 
             <div className="lobby-field">
+              <label className="lobby-label">Faster matches</label>
+              <button className={`priority-toggle${priority ? " on" : ""}`} onClick={togglePriority} aria-pressed={priority}>
+                <span className="pt-left"><IconStar /> Priority matching</span>
+                {plus ? <span className={`pt-switch${priority ? " on" : ""}`} /> : <span className="plus-lock">✦ Plus</span>}
+              </button>
+            </div>
+
+            <div className="lobby-field">
               <label className="lobby-label">
-                Match by interest
+                Interests
                 <span className="lobby-opt"> · optional</span>
               </label>
-              <div className="lobby-chips" role="group" aria-label="Interests">
-                {ALL_TOPICS.map((t) => {
-                  const active = selectedTopics.includes(t);
-                  return (
-                    <button key={t} className={`lchip${active ? " lchip-on" : ""}`} onClick={() => toggleTopic(t)} aria-pressed={active}>
-                      <span className="lchip-emoji">{TOPIC_EMOJIS[t]}</span>{t}
-                    </button>
-                  );
-                })}
-              </div>
+              <button className="interests-open" onClick={() => setShowInterests(true)}>
+                <span className="interests-open-ico"><IconSliders /></span>
+                <span className="interests-open-label">
+                  {selectedTopics.length === 0
+                    ? "Anyone — tap to pick"
+                    : INTERESTS.filter((i) => selectedTopics.includes(i.id)).map((i) => i.label).join(", ")}
+                </span>
+                <span className="interests-open-caret">▾</span>
+              </button>
             </div>
           </div>
 
@@ -1106,6 +1193,9 @@ export default function Chat({ theme, setTheme, soundOn, setSoundOn }: ChatProps
                 <path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"/>
               </svg>
             </button>
+            <button className="btn tg-games" onClick={openGames} aria-label="Games and icebreakers" title="Games & icebreakers">
+              <IconGamepad />
+            </button>
             <input
               ref={messageInputRef}
               className="input flex-1"
@@ -1127,6 +1217,22 @@ export default function Chat({ theme, setTheme, soundOn, setSoundOn }: ChatProps
         </>
       )}
 
+      <PlusModal open={showPlus} onClose={() => setShowPlus(false)} plus={plus} onToggle={setPlus} />
+      <Passport open={showPassport} onClose={() => setShowPassport(false)} />
+      <InterestsModal
+        open={showInterests}
+        onClose={() => setShowInterests(false)}
+        selected={selectedTopics}
+        onToggle={toggleTopic}
+        onClear={clearInterests}
+      />
+      <ChatGames
+        socketRef={socketRef}
+        partnerId={partnerId}
+        partnerName={partnerName}
+        pickerOpen={showGames}
+        onPickerClose={() => setShowGames(false)}
+      />
     </div>
   );
 }

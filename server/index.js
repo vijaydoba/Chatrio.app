@@ -8,6 +8,7 @@ const auth = require("./auth");
 const friends = require("./friends");
 const presence = require("./presence");
 const dm = require("./dm");
+const geoip = require("geoip-lite");
 
 const PORT = process.env.PORT || 5050;
 const FRONTEND_ORIGIN = process.env.FRONTEND_ORIGIN || "https://chatrio.app";
@@ -106,6 +107,7 @@ const state = {
   genderPref: new Map(),  // socketId -> 'any' | 'male' | 'female' (who they want to talk to)
   waitingSince: new Map(),
   blocked: new Map(), // socketId -> Set of socketIds it must never be rematched with (post-report)
+  country: new Map(), // socketId -> { code, name, flag } | null  (from IP geo, both partners see each other's)
 };
 
 // --- Random Video Chat: separate matching pool from text chat, so video and
@@ -157,6 +159,57 @@ function getClientIp(socket) {
   const forwarded = socket.handshake.headers["x-forwarded-for"];
   if (forwarded) return String(forwarded).split(",")[0].trim();
   return socket.handshake.address;
+}
+
+// Country-of-origin for the "connected to a stranger in X" reveal. Resolves the
+// client IP to a country with the offline geoip-lite DB — both partners get the
+// OTHER's country, so it's mutual. Localhost / private IPs don't resolve, so
+// outside production we assign a stable dev country per socket id purely so the
+// flow is visible when testing locally; this never runs in production.
+const regionNames = new Intl.DisplayNames(["en"], { type: "region" });
+const DEV_GEO = process.env.NODE_ENV !== "production";
+// Approx country centroids [lat, lon] — real geoip gives exact coords; this is
+// only the dev fallback so "X miles away" is plausible when testing locally.
+const DEV_COORDS = {
+  US: [39, -98], GB: [54, -2], DE: [51, 10], FR: [46, 2], BR: [-10, -55],
+  IN: [22, 79], JP: [36, 138], CA: [56, -106], AU: [-25, 133], NG: [9, 8],
+  DK: [56, 10], ES: [40, -4], IT: [42, 13], MX: [23, -102], PH: [13, 122],
+  ZA: [-29, 24], SE: [62, 15], AR: [-38, -63], KR: [36, 128], NL: [52, 5],
+};
+const DEV_COUNTRIES = Object.keys(DEV_COORDS);
+
+function flagEmoji(code) {
+  if (!code || code.length !== 2) return "";
+  return code.toUpperCase().replace(/[A-Z]/g, (c) => String.fromCodePoint(0x1f1e6 + c.charCodeAt(0) - 65));
+}
+function countryName(code) {
+  try {
+    return regionNames.of(code) || code;
+  } catch {
+    return code;
+  }
+}
+// Each client's real location comes straight from their IP — no "choose a
+// country", we just read where they actually are (country + coordinates).
+function lookupCountry(socket) {
+  const ip = getClientIp(socket);
+  const geo = ip ? geoip.lookup(ip) : null;
+  let code = geo?.country || null;
+  let ll = Array.isArray(geo?.ll) ? geo.ll : null;
+  if (!code && DEV_GEO) {
+    const n = String(socket.id).split("").reduce((a, c) => a + c.charCodeAt(0), 0);
+    code = DEV_COUNTRIES[n % DEV_COUNTRIES.length];
+    ll = DEV_COORDS[code] || null;
+  }
+  return code ? { code, name: countryName(code), flag: flagEmoji(code), ll } : null;
+}
+// Great-circle distance (km) between two [lat, lon] pairs — the "X miles away".
+function distanceKm(a, b) {
+  if (!Array.isArray(a) || !Array.isArray(b)) return null;
+  const R = 6371, rad = (d) => (d * Math.PI) / 180;
+  const dLat = rad(b[0] - a[0]), dLon = rad(b[1] - a[1]);
+  const s = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a[0])) * Math.cos(rad(b[0])) * Math.sin(dLon / 2) ** 2;
+  return Math.round(2 * R * Math.asin(Math.sqrt(s)));
 }
 
 // Permanently (for the lifetime of both sessions) prevents a and b from
@@ -222,8 +275,12 @@ function tryMatch() {
       state.partner.set(a, b);
       state.partner.set(b, a);
 
-      io.to(a).emit("partner_found", { partner: state.username.get(b) || "Stranger", partnerId: b });
-      io.to(b).emit("partner_found", { partner: state.username.get(a) || "Stranger", partnerId: a });
+      const ca = state.country.get(a) || null;
+      const cb = state.country.get(b) || null;
+      const km = distanceKm(ca?.ll, cb?.ll);
+      const mi = km != null ? Math.round(km * 0.621371) : null;
+      io.to(a).emit("partner_found", { partner: state.username.get(b) || "Stranger", partnerId: b, country: cb?.name, countryCode: cb?.code, countryFlag: cb?.flag, countryLl: cb?.ll, distanceKm: km, distanceMi: mi });
+      io.to(b).emit("partner_found", { partner: state.username.get(a) || "Stranger", partnerId: a, country: ca?.name, countryCode: ca?.code, countryFlag: ca?.flag, countryLl: ca?.ll, distanceKm: km, distanceMi: mi });
 
       emitCounts();
       return;
@@ -328,6 +385,7 @@ io.on("connection", (socket) => {
   state.topics.set(socket.id, []);
   state.gender.set(socket.id, "");
   state.genderPref.set(socket.id, "any");
+  state.country.set(socket.id, lookupCountry(socket));
   emitCounts();
 
   // Account presence: a signed-in user is "online" for their friends while they
@@ -439,6 +497,15 @@ io.on("connection", (socket) => {
     const b = state.partner.get(socket.id);
     if (!b) return;
     io.to(b).emit("msg_delivered", { msgId });
+  });
+
+  // Two-player games: the server is a dumb relay — it forwards every game event
+  // (invite / accept / decline / move / end) to the socket's current partner.
+  // All game rules + state run client-side in lockstep, so any new game works
+  // through this one channel with no further server changes.
+  socket.on("game_event", (payload = {}) => {
+    const b = state.partner.get(socket.id);
+    if (b) io.to(b).emit("game_event", payload);
   });
 
   // --- Video chat: pure signaling relay between the current pair.
@@ -669,6 +736,7 @@ io.on("connection", (socket) => {
     state.topics.delete(socket.id);
     state.gender.delete(socket.id);
     state.genderPref.delete(socket.id);
+    state.country.delete(socket.id);
     state.online.delete(socket.id);
     state.blocked.delete(socket.id);
     emitCounts();

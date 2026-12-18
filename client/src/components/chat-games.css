@@ -1,0 +1,417 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Real two-player games — picker, invite flow, boards. Reuses the .plus-overlay
+   / .games-sheet / .region-sheet-head shells from plus.css; adds the board UI.
+   Built on the defined App.css tokens, brand pink/rose accents.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── picker grid ──────────────────────────────────────────────────────────── */
+.games-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+.game-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px;
+  border-radius: 13px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s, transform 0.1s;
+}
+.game-card:hover { border-color: var(--primary, #db2777); }
+.game-card:active { transform: scale(0.98); }
+.game-card-ico {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  font-size: 21px;
+  color: #ec4899;
+  background: rgba(236, 72, 153, 0.1);
+  border: 1px solid rgba(236, 72, 153, 0.2);
+}
+.g-head-ico { display: inline-flex; align-items: center; color: #ec4899; font-size: 18px; }
+.game-card-txt { display: flex; flex-direction: column; gap: 1px; }
+.game-card-txt b { font-size: 14px; }
+.game-card-txt span { font-size: 11.5px; color: var(--muted); }
+
+/* ── incoming invite banner ───────────────────────────────────────────────── */
+.game-invite {
+  position: fixed;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1900;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 92vw;
+  padding: 11px 15px;
+  border-radius: 14px;
+  background: var(--card-solid, #0f141a);
+  border: 1px solid var(--border);
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.45);
+  animation: plus-rise 0.2s ease-out;
+}
+.game-invite-txt { font-size: 13.5px; color: var(--text); }
+.game-invite-actions { display: flex; gap: 8px; }
+.gi-accept, .gi-decline {
+  border: none;
+  border-radius: 10px;
+  padding: 8px 15px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.gi-accept { background: linear-gradient(135deg, #ec4899, #f43f5e); color: #fff; }
+.gi-decline { background: var(--btn-bg, rgba(255, 255, 255, 0.08)); color: var(--muted); }
+
+/* ── non-blocking game dock ───────────────────────────────────────────────────
+   No full-screen scrim: pointer-events pass through everywhere except the board
+   itself, so both players can keep chatting (composer + messages) while playing.
+   Mobile: floats top-center. Desktop: tucks to the right so the centered chat
+   column stays clear. */
+.game-dock {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 70px;
+  pointer-events: none;
+}
+.game-dock .game-board-modal {
+  pointer-events: auto;
+  width: min(420px, calc(100vw - 20px));
+  max-height: calc(100dvh - 150px);
+  overflow-y: auto;
+}
+@media (min-width: 900px) {
+  .game-dock {
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 clamp(16px, 4vw, 90px) 0 0;
+  }
+  .game-dock .game-board-modal { width: 350px; }
+}
+
+/* ── board modal ──────────────────────────────────────────────────────────── */
+.game-board-modal {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  background: var(--card-solid, #0f141a);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 18px 20px 22px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+  animation: plus-rise 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.game-board-modal .region-sheet-head { margin-bottom: 6px; }
+.game-board-modal .plus-close { position: static; }
+
+.game-waiting {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 34px 10px 20px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.gw-spinner {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 3px solid var(--border);
+  border-top-color: var(--primary, #db2777);
+  animation: gw-spin 0.8s linear infinite;
+}
+@keyframes gw-spin { to { transform: rotate(360deg); } }
+
+/* ── shared game chrome ───────────────────────────────────────────────────── */
+.g-wrap { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 8px 0 2px; }
+.g-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  min-height: 20px;
+}
+.g-again {
+  border: none;
+  border-radius: 12px;
+  padding: 11px 22px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #ec4899, #f43f5e);
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(219, 39, 119, 0.3);
+}
+
+/* ── Tic-Tac-Toe ──────────────────────────────────────────────────────────── */
+.ttt-board {
+  display: grid;
+  grid-template-columns: repeat(3, 74px);
+  grid-template-rows: repeat(3, 74px);
+  gap: 8px;
+}
+.ttt-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 34px;
+  font-weight: 700;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  cursor: pointer;
+  transition: border-color 0.12s, background 0.12s;
+}
+.ttt-cell.live:hover { border-color: var(--primary, #db2777); background: rgba(219, 39, 119, 0.06); }
+.ttt-cell:disabled { cursor: default; }
+.ttt-cell .mk-x { color: #ec4899; }
+.ttt-cell .mk-o { color: #38bdf8; }
+
+/* ── Rock Paper Scissors ──────────────────────────────────────────────────── */
+.rps-score { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--muted); }
+.rps-score b { color: var(--text); font-size: 17px; }
+.rps-dash { opacity: 0.5; }
+.rps-arena { display: flex; align-items: center; gap: 18px; }
+.rps-hand {
+  width: 76px;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  border-radius: 18px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+.rps-hand.show { border-color: var(--primary, #db2777); }
+.rps-vs { font-size: 13px; font-weight: 700; color: var(--muted); }
+.rps-picks { display: flex; gap: 10px; }
+.rps-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 84px;
+  padding: 12px 6px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.12s, transform 0.1s;
+}
+.rps-btn:hover:not(:disabled) { border-color: var(--primary, #db2777); }
+.rps-btn:active:not(:disabled) { transform: scale(0.96); }
+.rps-btn:disabled { opacity: 0.5; cursor: default; }
+.rps-emoji { font-size: 28px; }
+
+/* ── Connect Four ─────────────────────────────────────────────────────────── */
+.c4-you {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+.c4-you.c4-R { color: #fff; background: #ef4444; }
+.c4-you.c4-Y { color: #3a2406; background: #facc15; }
+.c4-board {
+  display: flex;
+  gap: 5px;
+  padding: 8px;
+  border-radius: 14px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+.c4-col {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 8px;
+}
+.c4-col:hover:not(:disabled) { background: rgba(219, 39, 119, 0.1); }
+.c4-col:disabled { cursor: default; }
+.c4-cell {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--card-solid, #0f141a);
+  box-shadow: inset 0 0 0 1px var(--border);
+  transition: background 0.15s;
+}
+.c4-cell.c4-R { background: #ef4444; box-shadow: none; }
+.c4-cell.c4-Y { background: #facc15; box-shadow: none; }
+
+@media (max-width: 460px) {
+  .ttt-board { grid-template-columns: repeat(3, 64px); grid-template-rows: repeat(3, 64px); }
+  .c4-cell { width: 30px; height: 30px; }
+}
+
+/* ── Last Pebble (Nim) ────────────────────────────────────────────────────── */
+.nim-pile {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  justify-content: center;
+  max-width: 300px;
+}
+.nim-pebble {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ec4899, #f43f5e);
+  box-shadow: 0 2px 6px rgba(219, 39, 119, 0.4);
+  transition: opacity 0.2s, transform 0.2s;
+}
+.nim-pebble.gone { opacity: 0.12; transform: scale(0.7); background: var(--muted); box-shadow: none; }
+.nim-actions { display: flex; gap: 10px; }
+.nim-btn {
+  padding: 11px 20px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.12s;
+}
+.nim-btn:hover:not(:disabled) { border-color: var(--primary, #db2777); }
+.nim-btn:disabled { opacity: 0.4; cursor: default; }
+
+/* ── Fork in the Road (Would You Rather) ──────────────────────────────────── */
+.wyr-opts { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+.wyr-opt {
+  position: relative;
+  padding: 16px 14px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.12s, background 0.12s;
+}
+.wyr-opt:hover:not(:disabled) { border-color: var(--primary, #db2777); }
+.wyr-opt:disabled { cursor: default; }
+.wyr-opt.mine { border-color: var(--primary, #db2777); background: rgba(236, 72, 153, 0.1); }
+.wyr-opt.theirs { border-color: #38bdf8; }
+.wyr-opt.mine.theirs { border-color: #a855f7; background: rgba(168, 85, 247, 0.12); }
+.wyr-tags {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--muted);
+}
+
+/* ── Scale It ─────────────────────────────────────────────────────────────── */
+.scale-stmt { font-size: 15px; font-weight: 600; color: var(--text); text-align: center; max-width: 300px; }
+.scale-row { display: flex; gap: 10px; }
+.scale-dot {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.12s, background 0.12s;
+}
+.scale-dot:hover:not(:disabled) { border-color: var(--primary, #db2777); }
+.scale-dot:disabled { cursor: default; }
+.scale-dot.mine { border-color: var(--primary, #db2777); background: rgba(236, 72, 153, 0.18); }
+.scale-dot.theirs { box-shadow: inset 0 0 0 2px #38bdf8; }
+.scale-dot.mine.theirs { background: rgba(168, 85, 247, 0.2); border-color: #a855f7; }
+.scale-legend { display: flex; gap: 16px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; }
+.sl-mine { color: #ec4899; }
+.sl-theirs { color: #38bdf8; }
+
+/* ── Number Hunt ──────────────────────────────────────────────────────────── */
+.nh-value { font-size: 40px; font-weight: 800; color: var(--text); }
+.nh-range { width: 240px; max-width: 100%; accent-color: #ec4899; }
+.nh-tries { font-size: 12px; color: var(--muted); }
+
+/* ── Pair Hunt (memory) ───────────────────────────────────────────────────── */
+.memo-score { font-size: 13px; color: var(--muted); }
+.memo-grid { display: grid; grid-template-columns: repeat(4, 60px); grid-template-rows: repeat(3, 60px); gap: 8px; }
+.memo-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: linear-gradient(135deg, rgba(236, 72, 153, 0.16), rgba(244, 63, 94, 0.1));
+  color: transparent;
+  cursor: pointer;
+  transition: transform 0.12s, border-color 0.12s;
+}
+.memo-card.up { background: var(--bg); color: var(--text); border-color: var(--primary, #db2777); }
+.memo-card.done { opacity: 0.45; border-color: var(--border); }
+.memo-card:not(:disabled):hover { transform: translateY(-2px); }
+.memo-card:disabled { cursor: default; }
+
+/* ── Darts ────────────────────────────────────────────────────────────────── */
+.darts-score { font-size: 13px; color: var(--muted); }
+.darts-bar {
+  position: relative;
+  width: 280px;
+  max-width: 100%;
+  height: 26px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: linear-gradient(90deg, rgba(239, 68, 68, 0.25), rgba(16, 185, 129, 0.3) 50%, rgba(239, 68, 68, 0.25));
+  overflow: hidden;
+}
+.darts-bull { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: rgba(255, 255, 255, 0.5); transform: translateX(-50%); }
+.darts-marker { position: absolute; top: -3px; bottom: -3px; width: 5px; border-radius: 3px; background: #ec4899; box-shadow: 0 0 8px rgba(236, 72, 153, 0.9); transform: translateX(-50%); }
+
+/* ── Hidden Fleet (battleship) ────────────────────────────────────────────── */
+.bs-fleets { font-size: 12px; color: var(--muted); }
+.bs-board { display: grid; grid-template-columns: repeat(7, 30px); grid-template-rows: repeat(7, 30px); gap: 4px; }
+.bs-cell {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 7px;
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+}
+.bs-cell.ship { background: linear-gradient(135deg, #94a3b8, #64748b); border-color: transparent; }
+.bs-cell.shootable { cursor: pointer; transition: background 0.1s; }
+.bs-cell.shootable:hover:not(:disabled) { background: rgba(236, 72, 153, 0.25); }
+.bs-cell.shootable:disabled { cursor: default; }
+.bs-cell.hit { background: #ef4444; border-color: transparent; box-shadow: 0 0 8px rgba(239, 68, 68, 0.6); }
+.bs-cell.miss { background: radial-gradient(circle, var(--muted) 20%, transparent 24%), var(--bg); border-color: var(--border); }
+.bs-actions { display: flex; gap: 10px; }
