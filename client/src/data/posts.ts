@@ -580,6 +580,7 @@ export const POSTS: Post[] = [
       "Is Omegle back in 2026? No—the original service remains shut down. Learn what happened to Omegle, why it closed, and which safer alternatives work now.",
     thumbnail: "/images/hero-why-omegle-shut-down-and-what-to-use-instead.png",
     date: "2026-08-02",
+    updated: "2026-12-18",
     category: "Chat & Connection",
   },
 
@@ -590,6 +591,7 @@ export const POSTS: Post[] = [
       "Want to chat with strangers without giving your phone number or email? These platforms let you talk anonymously with zero registration — completely free.",
     thumbnail: "/images/hero-anonymous-chat-apps-without-phone-number.png",
     date: "2026-06-10",
+    updated: "2026-12-18",
     category: "Chat & Connection",
   },
 
@@ -621,7 +623,7 @@ export const POSTS: Post[] = [
     excerpt: "India's best free anonymous chat app for 2026 — talk to strangers with no account, no phone number, and no sign-up. See why millions choose Chatrio and start chatting now.",
     thumbnail: "/images/hero-best-anonymous-chat-app-india-2025.png",
     date: "2026-06-13",
-    updated: "2026-12-10",
+    updated: "2026-12-18",
     category: "Chat & Connection",
   },
 
@@ -657,6 +659,7 @@ export const POSTS: Post[] = [
     excerpt: "Looking for the best free random chat apps in 2026? Here are the top platforms to talk to strangers instantly — no sign-up, no fees, no bots.",
     thumbnail: "/images/hero-best-free-random-chat-apps-talk-to-strangers-2025.png",
     date: "2026-06-14",
+    updated: "2026-12-18",
     category: "Chat & Connection",
   },
 
@@ -1007,6 +1010,7 @@ export const POSTS: Post[] = [
     excerpt: "Looking for an Indian chat app to talk to strangers? Here's the best free option in 2026 — no registration, no phone number, works on any phone, with a huge Indian user base.",
     thumbnail: "/images/hero-indian-chat-app-to-talk-to-strangers-2026.png",
     date: "2026-06-26",
+    updated: "2026-12-18",
     category: "Chat & Connection",
   },
 
@@ -1260,7 +1264,7 @@ export const POSTS: Post[] = [
       "Looking for the best free anonymous chat app in Nigeria? Compare the top platforms for Lagos, Abuja, and Port Harcourt users — no account, no phone number, and how to avoid romance-scam red flags.",
     thumbnail: "/images/hero-best-anonymous-chat-app-nigeria-2026.png",
     date: "2026-09-07",
-    updated: "2026-12-10",
+    updated: "2026-12-18",
     category: "Chat & Connection",
   },
   {
@@ -1270,7 +1274,7 @@ export const POSTS: Post[] = [
       "The best free anonymous chat app for Bangladeshi users in 2026 — works on a limited data pack, needs no phone number, and connects you with real people from Dhaka to Chattogram in seconds.",
     thumbnail: "/images/hero-best-anonymous-chat-app-bangladesh-2026.png",
     date: "2026-09-07",
-    updated: "2026-12-10",
+    updated: "2026-12-18",
     category: "Chat & Connection",
   },
   {

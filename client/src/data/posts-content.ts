@@ -3782,9 +3782,10 @@ no personal information required, instant pairing. You pick interests, click New
 and you're talking to a real person within seconds.
 </p>
 <p>
-What makes it better than Omegle: no video means no exposure to explicit content,
-and the interest-matching system means you're more likely to connect with someone
-who actually has something in common with you.
+What makes it better than Omegle: text chat keeps the camera off by default — no
+exposure to unwanted explicit video — with free <a href="/video-chat">video chat</a>
+there as an opt-in, and the interest-matching system means you're more likely to
+connect with someone who actually has something in common with you.
 </p>
 <p>Try it at <strong>chatrio.app</strong>.</p>
 
@@ -3982,6 +3983,9 @@ is used only to run the connection and is not tied to any profile.
 <strong>Works on:</strong> Any browser on any device — no app download needed.<br/>
 <strong>Cost:</strong> Completely free.<br/>
 <strong>URL:</strong> chatrio.app
+</p>
+<p>
+Prefer face-to-face? Chatrio also has free <a href="/video-chat">anonymous video chat</a> with strangers — same deal, no account or phone number required.
 </p>
 
 <h2>2. Chatroulette</h2>
@@ -4559,7 +4563,7 @@ prove that.
         <div class="cons">
           <h5>❌ Cons</h5>
           <ul>
-            <li>Text-only (no video chat option)</li>
+            <li>Random matching — you can't choose exactly who you're paired with</li>
             <li>No native Android/iOS app yet</li>
             <li>Smaller global user base than legacy platforms</li>
           </ul>
@@ -5147,8 +5151,9 @@ prove that.
 
       <h3>1. Chatrio — Best Overall</h3>
       <p>
-        <a href="https://chatrio.app" target="_blank" rel="noopener noreferrer">Chatrio</a> is our top text-chat pick in 2026 because
-        it requires no sign-up or phone number, includes interest matching, and works in a mobile or desktop browser.
+        <a href="https://chatrio.app" target="_blank" rel="noopener noreferrer">Chatrio</a> is our top pick in 2026 because
+        it requires no sign-up or phone number, includes interest matching, and works in a mobile or desktop browser — for both
+        text chat and free <a href="/video-chat">1-on-1 random video chat</a>.
       </p>
       <div class="pros-cons">
         <div class="pros">
@@ -5165,7 +5170,7 @@ prove that.
         <div class="cons">
           <h5>❌ Cons</h5>
           <ul>
-            <li>Text only — no video chat</li>
+            <li>No dedicated mobile app — runs in your browser</li>
             <li>No way to reconnect with a past user</li>
           </ul>
         </div>
@@ -9280,7 +9285,7 @@ prove that.
       </p>
       <p>
         It's free, needs no registration, runs in any mobile browser without a Play Store download, and is light enough to load fast on 4G and
-        most 3G connections. It's text and photo based — so no heavy video stream draining your data.
+        most 3G connections. It's text-first, so it goes easy on your data, with free <a href="/video-chat">video chat</a> as an optional one-tap switch.
       </p>
 
       <div class="pros-cons">
@@ -9297,7 +9302,7 @@ prove that.
         <div class="cons">
           <h5>❌ Limitations</h5>
           <ul>
-            <li>Text and photo only — no video chat</li>
+            <li>Random matching — you can't choose who you connect with</li>
             <li>No native Android/iOS app yet (browser-based)</li>
           </ul>
         </div>
@@ -13446,7 +13451,7 @@ prove that.
         <div class="cons">
           <h5>❌ Cons</h5>
           <ul>
-            <li>Text-only — no video chat mode</li>
+            <li>Random pairing — you can't pick who you're matched with</li>
             <li>No dedicated Android app yet (browser-based only)</li>
           </ul>
         </div>
@@ -13588,7 +13593,7 @@ prove that.
         <div class="cons">
           <h5>❌ Cons</h5>
           <ul>
-            <li>No video mode for users who specifically want that</li>
+            <li>Video chat uses more data, so it's best saved for Wi-Fi</li>
             <li>Smaller established user base in-country than Facebook-linked chat groups</li>
           </ul>
         </div>
