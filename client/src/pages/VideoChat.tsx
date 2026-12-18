@@ -217,6 +217,9 @@ export default function VideoChat() {
 
   const [mode, setMode] = useState<Mode>("lobby");
   const [partnerId, setPartnerId] = useState<string>("");
+  // Mutual location reveal (country + distance), same as text /chat — derived
+  // from the partner's IP by the server, shown only when it resolves.
+  const [partnerGeo, setPartnerGeo] = useState<{ country?: string; flag?: string; distanceMi?: number } | null>(null);
   const [partnerUserId, setPartnerUserId] = useState<number | null>(null);
   const [remoteStream, setRemoteStream] = useState<MediaStream | null>(null);
   const [waitingCount, setWaitingCount] = useState(0);
@@ -289,12 +292,15 @@ export default function VideoChat() {
       }
     });
 
-    socket.on("vc_partner_found", ({ partnerId: pid, partnerUserId: puid }) => {
+    socket.on("vc_partner_found", ({ partnerId: pid, partnerUserId: puid, country, countryFlag, distanceMi }) => {
       reconnectTargetRef.current = null;
       trackMatchFound("video");
       sentFirstMsgRef.current = false;
       setPartnerId(pid || "");
       setPartnerUserId(typeof puid === "number" ? puid : null);
+      // Mutual reveal — the server sends the OTHER peer's real country + distance
+      // from their IP. Null (hidden) when their IP doesn't resolve.
+      setPartnerGeo(country ? { country, flag: countryFlag, distanceMi } : null);
       setRemoteStream(null);
       setMuted(false);
       setCameraOff(false);
@@ -686,7 +692,20 @@ export default function VideoChat() {
         <div className="video-call-overlay vc-connected">
           <video ref={remoteVideoRef} className="video-remote" autoPlay playsInline />
           {!remoteStream && <div className="video-calling-label">Connecting…</div>}
-          <div className="vc-name-chip"><span className="vc-name-dot" />Stranger</div>
+          <div className="vc-name-chip">
+            <span className="vc-name-dot" />
+            <span>
+              Stranger
+              {partnerGeo?.country && (
+                <span className="vc-name-geo">
+                  {" · "}
+                  {partnerGeo.flag ? `${partnerGeo.flag} ` : "📍 "}
+                  {partnerGeo.country}
+                  {partnerGeo.distanceMi ? ` · ~${partnerGeo.distanceMi.toLocaleString()} mi away` : ""}
+                </span>
+              )}
+            </span>
+          </div>
           <video ref={localVideoRef} className={`video-local${chatOpen ? " vc-shift-local" : ""}`} autoPlay playsInline muted />
           {cameraOff && (
             <div className={`vc-local-off${chatOpen ? " vc-shift-local" : ""}`} aria-hidden="true">

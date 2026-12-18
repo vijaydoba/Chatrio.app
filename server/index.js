@@ -341,8 +341,15 @@ function pairPeers(a, b) {
   vc.partner.set(a, b);
   vc.partner.set(b, a);
 
-  io.to(a).emit("vc_partner_found", { partner: "Stranger", partnerId: b, partnerUserId: vc.socketUser.get(b) || null });
-  io.to(b).emit("vc_partner_found", { partner: "Stranger", partnerId: a, partnerUserId: vc.socketUser.get(a) || null });
+  // Mutual location reveal, same as text chat: each side gets the OTHER's
+  // country + great-circle distance, from their IP (state.country is set for
+  // every socket on connect, video included).
+  const ca = state.country.get(a) || null;
+  const cb = state.country.get(b) || null;
+  const km = distanceKm(ca && ca.ll, cb && cb.ll);
+  const mi = km != null ? Math.round(km * 0.621371) : null;
+  io.to(a).emit("vc_partner_found", { partner: "Stranger", partnerId: b, partnerUserId: vc.socketUser.get(b) || null, country: cb && cb.name, countryCode: cb && cb.code, countryFlag: cb && cb.flag, countryLl: cb && cb.ll, distanceKm: km, distanceMi: mi });
+  io.to(b).emit("vc_partner_found", { partner: "Stranger", partnerId: a, partnerUserId: vc.socketUser.get(a) || null, country: ca && ca.name, countryCode: ca && ca.code, countryFlag: ca && ca.flag, countryLl: ca && ca.ll, distanceKm: km, distanceMi: mi });
 
   startVcCountdown(a, b);
   io.to(a).emit("vc_match_countdown", { seconds: VC_COUNTDOWN_SECONDS });
