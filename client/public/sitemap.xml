@@ -54,6 +54,13 @@
   </url>
 
   <url>
+    <loc>https://chatrio.app/tools/conversation-starters</loc>
+    <lastmod>2026-09-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
     <loc>https://chatrio.app/about</loc>
     <lastmod>2026-09-25</lastmod>
     <changefreq>monthly</changefreq>

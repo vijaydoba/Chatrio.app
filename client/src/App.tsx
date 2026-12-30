@@ -22,6 +22,7 @@ import Terms from "./pages/Terms";
 import ChildSafety from "./pages/ChildSafety";
 import CirclesApp from "./pages/CirclesApp";
 import Home from "./pages/Home";
+import ConversationStarters from "./pages/ConversationStarters";
 import BlogList from "./pages/BlogList";
 import BlogPost from "./pages/BlogPost";
 import TagPage from "./pages/TagPage";
@@ -496,6 +497,7 @@ export default function App() {
                   later) — redirect the route and any old shared/indexed links home. */}
               <Route path="/blind-date/*" element={<Navigate to="/" replace />} />
               <Route path="/about" element={<About />} />
+              <Route path="/tools/conversation-starters" element={<ConversationStarters />} />
               <Route path="/author/kathrin-vogel" element={<AuthorKathrinVogel />} />
               <Route path="/editorial-standards" element={<EditorialStandards />} />
               <Route path="/contact" element={<Contact />} />
@@ -530,6 +532,7 @@ export default function App() {
             }}
           >
             <NavLink to={BLOG_ALL} className="footer-link">Blog</NavLink>
+            <NavLink to="/tools/conversation-starters" className="footer-link">Conversation Starters</NavLink>
             <NavLink to="/about" className="footer-link">About</NavLink>
             <NavLink to="/editorial-standards" className="footer-link">Editorial Standards</NavLink>
             <NavLink to="/contact" className="footer-link">Contact</NavLink>

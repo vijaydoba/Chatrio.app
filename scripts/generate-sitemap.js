@@ -88,6 +88,7 @@ const staticPages = [
   { loc: "/blog/mental-health", lastmod: SITE_LASTMOD, changefreq: "weekly", priority: "0.7", sitemap: false },
   { loc: "/circles",      lastmod: SITE_LASTMOD, changefreq: "weekly",  priority: "0.8" },
   { loc: "/circles/app",  lastmod: SITE_LASTMOD, changefreq: "monthly", priority: "0.6" },
+  { loc: "/tools/conversation-starters", lastmod: SITE_LASTMOD, changefreq: "monthly", priority: "0.7" },
   { loc: "/about",        lastmod: SITE_LASTMOD, changefreq: "monthly", priority: "0.6" },
   { loc: "/editorial-standards", lastmod: SITE_LASTMOD, changefreq: "monthly", priority: "0.5" },
   { loc: "/author/kathrin-vogel", lastmod: SITE_LASTMOD, changefreq: "monthly", priority: "0.5" },
