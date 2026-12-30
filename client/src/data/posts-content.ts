@@ -806,6 +806,9 @@ export const POST_CONTENT: Record<string, string> = {
     <p>
       You tap Start, a stranger's face appears, and… your mind goes completely blank. If that's you, you're not broken — it happens to almost everyone on their <a href="/video-chat">first random video chat</a>. The difference between people who enjoy it and people who quit after one try isn't confidence. It's having a couple of simple moves ready for the first few seconds.
     </p>
+    <p>
+      Want a few of those moves lined up before you hit Start? Our free <a href="/tools/conversation-starters">conversation starter generator</a> gives you an instant question to open with.
+    </p>
 
     <div class="table-of-contents">
       <h3>📋 What's Inside</h3>
@@ -1496,6 +1499,9 @@ export const POST_CONTENT: Record<string, string> = {
     </p>
     <p>
       Below are 115 random questions, sorted into formats you can grab on demand: pure randomness, this-or-that, would-you-rather, funny, surprisingly deep, and rapid-fire. Use them with a match, a first date, a friend, or a group that's gone quiet.
+    </p>
+    <p>
+      Prefer to pull them one at a time instead of scanning the whole list? Spin through them with our free <a href="/tools/conversation-starters">conversation starter generator</a> and let it hand you a random question on demand.
     </p>
 
     <h2 id="why-random">Why Random Questions Work So Well</h2>
@@ -2601,6 +2607,9 @@ The right words, spoken with honesty and care, can create deep emotional bonds.
 Romantic conversations allow two people to feel emotionally seen and understood.
 They create a safe space where feelings, dreams, and vulnerabilities can be shared.
 </p>
+<p>
+Not sure where to begin? Our free <a href="/tools/conversation-starters">conversation starter generator</a> has flirty and deep categories made for exactly these moments.
+</p>
 
 <p>
 When someone listens with attention and empathy, attraction grows naturally.
@@ -2720,6 +2729,9 @@ The opening message sets the tone for everything that follows. A dull "hey" gets
 A thoughtful opener sparks curiosity and invites a real reply. Whether you are on a random
 chat platform, a dating app, or a social network, the principle is the same — give the other
 person a reason to respond.
+</p>
+<p>
+Prefer not to overthink it? Our free <a href="/tools/conversation-starters">conversation starter generator</a> hands you a ready-to-send opener every time you tap it.
 </p>
 
 <div class="infobox">
@@ -4139,6 +4151,9 @@ prove that.
         This happens to almost everyone who chats online. And the strange thing is, it usually has nothing to do with the people involved.
         It's a technique problem, not a chemistry problem.
       </p>
+      <p>
+        One quick fix for a stall: pull a fresh prompt from our free <a href="/tools/conversation-starters">conversation starter generator</a> and change the subject on purpose.
+      </p>
 
       <h2>Why Online Conversations Stall</h2>
 
@@ -4296,6 +4311,9 @@ prove that.
         Most lists of "conversation topics for strangers" are terrible. They suggest things like
         "ask about their hobbies" or "talk about your favorite movies." Which, sure, technically works.
         But it doesn't actually create a conversation. It creates an exchange of information.
+      </p>
+      <p>
+        Want prompts that skip the information-exchange trap? Our free <a href="/tools/conversation-starters">conversation starter generator</a> is full of the friction-friendly kind.
       </p>
 
       <p>
@@ -5740,6 +5758,9 @@ prove that.
         Within three seconds of reading your opener, the other person has already decided whether to engage or move on.
       </p>
       <p>
+        Short on inspiration? Tap through dozens of ready openers in our free <a href="/tools/conversation-starters">conversation starter generator</a> and grab one that fits the moment.
+      </p>
+      <p>
         This sounds like pressure — and it is. But once you understand what makes an opener work,
         it becomes an advantage. A good first message does not need to be clever or original.
         It needs to do one thing: give the other person something real to respond to.
@@ -7004,6 +7025,9 @@ prove that.
         genuinely deep one about coffee preferences. What determines depth is not the subject — it is how both people
         engage with it. The best "deep topics" are ones that naturally invite people to share something real about
         themselves: their values, their feelings, their formative experiences.
+      </p>
+      <p>
+        Want ready-made prompts to try these ideas out? Pull a few from our free <a href="/tools/conversation-starters">conversation starter generator</a> — its deep-questions set is built for exactly this.
       </p>
       <p>
         With that said, some topics are better invitations than others. Here are the categories and specific prompts
@@ -10531,6 +10555,10 @@ prove that.
         The best part: games are reciprocal by design. You can't play alone, so the conversation naturally bounces back and forth. Here are 11 that work brilliantly in a text chat, roughly from "easy icebreaker" to "we're actually friends now."
       </p>
 
+      <p>
+        Need a prompt to kick one off? Our <a href="/tools/conversation-starters">conversation starter generator</a> can hand you an icebreaker, a would-you-rather, or a deep question to turn into a game.
+      </p>
+
       <div class="infobox">
         <h4>📊 Why This Works</h4>
         <ul>
@@ -12849,6 +12877,9 @@ prove that.
     </p>
     <p>
       On <a href="/circles">Circles</a>, your first message is a one-shot intro request: the recipient can accept and open a chat or decline and close contact. These 30 conversation starters are designed to make that one message respectful, clear, and easy to answer.
+    </p>
+    <p>
+      Want more than the 30 below? Our free <a href="/tools/conversation-starters">conversation starter generator</a> can shuffle up a fresh opener any time you draw a blank.
     </p>
 
     <div class="table-of-contents">
