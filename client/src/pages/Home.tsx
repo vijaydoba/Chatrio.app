@@ -496,7 +496,10 @@ export default function Home() {
             common ground instead of an awkward opener. You can{" "}
             <NavLink to="/chat">chat by text</NavLink>, switch to{" "}
             <NavLink to="/video-chat">live video</NavLink> with one tap, or use{" "}
-            <NavLink to="/circles">Circles</NavLink> to meet people near you.
+            <NavLink to="/circles">Circles</NavLink> to meet people near you — one of the
+            best free{" "}
+            <NavLink to="/blog/best-places-to-chat-online-2026">places to chat online</NavLink>{" "}
+            in 2026.
           </p>
           <p>
             Built as a{" "}
