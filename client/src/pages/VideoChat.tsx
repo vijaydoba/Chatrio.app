@@ -36,7 +36,7 @@ type ChatMessage = {
 type FriendStatus = "idle" | "sent" | "accepted";
 
 const VC_URL = "https://chatrio.app/video-chat";
-const VC_TITLE = "Random Video Chat – Free Omegle & Monkey Alternative | Chatrio";
+const VC_TITLE = "Random Video Chat – Omegle & Monkey Alternative | Chatrio";
 const VC_DESCRIPTION =
   "A free Omegle alternative for random video chat with strangers — no download, runs in your browser. Sign in with a code or Google and get matched instantly.";
 const VC_OG_TITLE = "Random Video Chat – Chatrio";

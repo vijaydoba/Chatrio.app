@@ -1,0 +1,45 @@
+{
+  "product": {
+    "name": "Chatrio",
+    "slug": "chatrio",
+    "domain": "chatrio.app",
+    "url": "https://chatrio.app",
+    "pricing_url": "https://chatrio.app/about",
+    "contact_email": "chatrioapp@gmail.com",
+    "contact_page": "https://chatrio.app/contact",
+    "privacy_url": "https://chatrio.app/privacy",
+    "terms_url": "https://chatrio.app/terms"
+  },
+  "copy": {
+    "tagline_40c": "Free anonymous chat with strangers",
+    "tagline_60c": "Free no-signup anonymous chat, text or video",
+    "awesome_list_bullet": "- [Chatrio](https://chatrio.app) - Free, no-signup anonymous chat with strangers by text or video, plus local Circles.",
+    "description_160c": "Chatrio pairs you with strangers who share your interests. Free anonymous chat, no sign-up and no download. Start with text or switch to live video.",
+    "description_500c": "Chatrio is a free, anonymous chat site for talking to strangers online. It runs entirely in the browser on phone or desktop, with no account, no app download, and no stored message history. You pick a few interests and Chatrio matches you with someone who shares at least one of them, so conversations start with common ground instead of a blank screen. You can chat by text and switch to live video with one tap whenever both people agree.\n\nBeyond one-to-one random chat, Chatrio includes Circles for anonymous local and group conversations with people nearby, and a friends system with private messages for the connections you want to keep. It was built as a modern replacement for Omegle, with a cleaner mobile-first interface, interest-based matching, and a clear privacy model: no profiles, no phone number, and no conversation logs on Chatrio servers.",
+    "key_features": [
+      "Interest-based matching with strangers who share at least one of your interests",
+      "Text chat with a one-tap switch to live video",
+      "No account, no app download, and no stored message history",
+      "Circles for anonymous local and group chat with people nearby"
+    ]
+  },
+  "taxonomy": {
+    "primary_category": "Communication / Anonymous Chat",
+    "tags": ["anonymous-chat", "omegle-alternative", "talk-to-strangers", "random-video-chat", "no-signup", "online-chat"],
+    "competitors_replaced": ["Omegle", "OmeTV", "Chatroulette", "Monkey"],
+    "pricing_model": "Free",
+    "starting_price_usd": 0,
+    "free_tier_details": "Completely free. No account required and no paid tiers."
+  },
+  "assets": {
+    "favicon_64": "https://chatrio.app/branding/chatrio-icon-192-2026.png",
+    "logo_square_512": "https://chatrio.app/branding/chatrio-icon-512-2026.png",
+    "og_image_1200x630": "https://chatrio.app/branding/chatrio-social-card-2026.png",
+    "screenshots_16x9": []
+  },
+  "_notes": {
+    "fit": "Chatrio is a FREE CONSUMER anonymous-chat web app, NOT an AI tool / MCP server / B2B SaaS. Skip MCP registries (Wave 2), AI-tool directories (Wave 4), and vendor/buyer directories (G2/Capterra/GoodFirms) — poor fit, rejection + spam risk. Target: consumer-app alternative/review sites + omegle-alternative niche listicles that AI engines cite.",
+    "screenshots_todo": "No 1280x800 product screenshots hosted yet; capture from /, /video-chat, /circles before any web-design gallery (Wave 5) submission.",
+    "contact_hygiene": "Use brand name 'Chatrio' + chatrioapp@gmail.com (the real monitored inbox). No phone, no street address."
+  }
+}

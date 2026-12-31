@@ -21,3 +21,9 @@ server/.env
 # Ignore OS and log files
 *.log
 .DS_Store
+
+# Local-only X autoposter (runs as a local /loop; never committed)
+scripts/x-autopost.js
+scripts/x-autopost-README.md
+scripts/x-autopost-state.json
+scripts/x-tweet-queue.json

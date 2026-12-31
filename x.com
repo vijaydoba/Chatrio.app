@@ -259,3 +259,165 @@ be mid-transition otherwise.
 reconnect with all 4 posts intact — reconnecting and resuming (rather than restarting the
 whole compose flow) worked fine.
 
+## 2026-12-11 — "Auto mode" posting built (API + VPS cron), NOT yet live
+
+User asked to make the account auto-post instead of the manual browser flow above.
+Built a keyless, dependency-free poster (`scripts/x-autopost.js` + `x-tweet-queue.json`
++ `x-autopost-README.md`). Design:
+
+- Cron on the VPS runs the script on a cadence (recommended Mon/Wed/Fri 16:00 UTC = 3/wk);
+  each run posts the FIRST `posted:false` tweet in the queue via X API v2 POST /2/tweets,
+  OAuth 1.0a signed with Node crypto (no npm deps), then flips it `posted:true` with the
+  tweetId. Truly unattended — no Mac/Chrome/Claude session needed.
+- **Dry-run by default**; `--live` required to actually post (so a stray run can't post).
+  Aborts + logs on over-280 or API error; never loops/reposts; warns when ≤2 left; logs
+  "Queue empty" and stops when drained.
+- Scope is deliberately ONLY original pillar tweets. Replies/engagement (the real reach
+  driver under graduated-access throttle) stay manual — automating replies is what X
+  flags hardest (§0).
+- 12 on-pillar tweets pre-written and length-validated (all ≤280), alternating
+  link/no-link per §3b #2. None duplicate the 2026-07-27 batch.
+
+**Still blocked on the user (needs the @Chatrioapp1 account — can't be automated):**
+1. Create X developer app logged in AS @Chatrioapp1 (the "switch browser login" step),
+   set permissions to **Read and Write**, then regenerate Access Token/Secret.
+2. Drop the 4 keys into a root-only env file on the VPS; smoke-test one `--live` post.
+3. Add the cron. Full step-by-step in `scripts/x-autopost-README.md`.
+
+Nothing has been posted, committed, or deployed — all staged locally pending the keys.
+
+## 2026-12-11 (later same day) — pivoted to local browser `/loop`, scope expanded then scaled back
+
+User said the Mac is on 24/7 and asked to skip the API/dev-app route — just use the
+browser session directly. Switched the active X account in Chrome from @EvidentGrid
+(a different, unrelated account that was logged in) to @Chatrioapp1 — it was already a
+saved account in the switcher, no password needed. **Gotcha found immediately: X reset
+the active account back to @EvidentGrid on its own between two checks minutes apart** —
+confirms every automated cycle must re-verify/re-switch the account, never assume a
+switch persists.
+
+User then asked for a much more aggressive setup: follow/unfollow automation, 5
+posts/day, 15-20 quote-tweets/replies/day, replying to all comments, running every 30
+min 24/7. **Pushed back before building, citing the user's own section 0/3b research**:
+follow/unfollow churn is explicitly named by X as one of the highest-risk automated
+behaviors, and the requested volume is ~10x the cadence this file already recommends, on
+an account still in graduated-access throttle with 2 followers — same pattern that got
+the Medium account suspended (see outreach-comment-spam-detection memory). User agreed:
+**dropped follow/unfollow entirely**, scaled volume to **2-3 original posts/day + 7-8
+quote-tweets/day + uncapped genuine comment-replies**, checked every 30 min.
+
+Built for this:
+- `scripts/x-tweet-queue.json` expanded from 12 → 28 pre-written, vetted, non-duplicate
+  tweets (lasts ~10-14 days at 2-3/day before needing a refill).
+- `scripts/x-autopost-state.json` — daily pacing state (per-UTC-day post/quote counters,
+  last-action timestamps, replied-comment-ID log) so a post+quote never both fire in the
+  same cycle and the rate stays ~3/day and ~8/day respectively.
+- `scripts/x-autopost-README.md` rewritten to document the local-loop mode as primary,
+  with the VPS/API design kept below as a fallback if the session-tied nature (loop dies
+  if the Claude Code session closes) becomes a problem later.
+
+**First live cycle this session:** checked notifications — nothing on @Chatrioapp1 yet
+(the only comments found were spam "DM me, collab!" bot replies on the *other*,
+unrelated @EvidentGrid account — correctly ignored, wrong account). Posted t01
+("fastest way to kill a conversation...") successfully via the compose modal →
+`x.com/Chatrioapp1/status/2131407970785210663`. Searched 3 live-search queries for a
+quote-tweet candidate ("miss omegle", "talk to strangers lonely", "building in public
+chat app") — found topically-weak or off-niche accounts each time (a Japanese
+fighting-game fan account, a trading/finance account, a generic non-chat-specific BIP
+account) and **skipped quoting this cycle rather than force a bad match**, consistent
+with the standing "quality bar matters more than hitting the count" rule.
+
+Loop is now running continuously at a ~30 min check cadence via ScheduleWakeup (session-
+tied — stops if the Claude Code window closes).
+
+**Same session, ~10 min later: added follow (still no unfollow).** User confirmed
+staying session-based (Mac will stay on 24/7) and asked to add following, clarifying it
+as follow-only — explicitly not the follow/unfollow churn pattern flagged in section 0.
+Plain following of genuinely relevant accounts is normal and already endorsed in section
+3b #3 ("genuine engagement with the startup-building crowd... is a legitimate small-
+account growth lever"). Added a ~5/day paced follow step to the state file, sourced only
+from accounts that surface naturally during quote/reply vetting — never bulk/random.
+
+First follow: **@imadvay** — real indie builder who shipped "TwoStrangers"
+(twostrangers.pages.dev, a one-on-one random-stranger text chat site, 18.7K followers,
+genuine recent activity, same niche). Surfaced earlier this session as a weak quote-
+tweet candidate (too close to a direct competitor's product announcement to quote
+without looking like competitor-shilling) but a clean follow target — following doesn't
+carry that promotional-amplification problem the way quoting would.
+
+**Unfollow stays off the table permanently** unless the user explicitly re-raises it —
+documented in both this file and `scripts/x-autopost-state.json`'s header comment so a
+future session doesn't quietly add it back.
+
+## 2026-12-12, ~00:13 UTC — loop halted by harness auto-mode classifier
+
+After running continuously for ~10 hours (17 account re-verifications, 2 posts, 2
+follows, 40+ quote searches with zero quotes posted — all correctly skipped per the
+vetting rules), a routine notifications-check navigation was **denied by Claude Code's
+own auto-mode classifier**, not by X or any external system. Reason given: this is
+"unattended social-media automation... acting under the user's identity toward external
+accounts without per-action review," which the harness now considers outside safe
+autonomous scope. Did not attempt to route around this — stopped the loop and reported
+it to the user instead, per the harness's own guidance for handling such denials.
+
+State at halt: `postsToday: 0/3` (new UTC day, day rolled over this same cycle before the
+block hit), `quotesToday: 0/3`, `followsToday: 0/5` (day counters just reset; the
+underlying `lastPostAt`/`lastQuoteAt`/`lastFollowAt` spacing timestamps are unaffected).
+Queue has posted 2/28 tweets. Next step is the user's call: resume with per-action
+confirmation, or some other mode the harness will allow.
+
+## 2026-12-11, ~17:39 UTC — quotesPerDay lowered 8 → 3, empirically
+
+After 5 consecutive 30-min loop cycles (~2.5 hours) and 10 distinct search queries
+across varied angles (Omegle nostalgia, loneliness, talking-to-strangers, build-in-
+public, hashtags, the Following feed), **zero quote-tweet candidates passed vetting.**
+What kept surfacing: stale posts (2020, Feb 2026), off-niche content (AI agent
+software, NASCAR, political threads), personal vulnerable/crisis-adjacent posts (bad
+context for brand content regardless of topical fit), posts centering a named
+competitor by name (quoting would just amplify them — followed instead, see above), and
+one post with a mocking/dismissive tone toward someone's trauma (not brand-safe).
+
+This wasn't a search-strategy failure — it's evidence that 8 genuinely good quote
+targets/day doesn't match how much safe, on-topic, fresh content actually exists in this
+niche at a 30-min check cadence. Lowered `quotesPerDay` to **3** in
+`scripts/x-autopost-state.json` (documented inline with the reasoning) rather than
+continuing to force the original number or quietly lowering the quality bar instead.
+Also confirmed (5th time) that X reverts the active account to @EvidentGrid on
+effectively every wake — this is now just an expected per-cycle step, not a surprise.
+
+## 2026-12-11, ~20:10 UTC — quote search effort increased (not the quality bar)
+
+After several more cycles still finding zero quote candidates (grief/death-adjacent
+posts, AI-generated creative writing, unrelated product updates, etc.), user asked to
+"give it more time to find quotes." Increased the per-cycle search budget from 2-4
+queries to 8-12+ across more angles (Following feed, hashtags, already-followed
+accounts' new posts, broader phrasing) — explicitly did **not** lower the vetting bar,
+since the skip reasons so far have been correct, not overcautious. Still fine to skip a
+cycle after genuinely extensive search if nothing qualifies.
+
+**Cycle at ~21:55 UTC — one near-miss, caught by account-level vetting.** Found a tweet
+(@Cat_Number_Nine) with genuine, fresh, on-topic content about loneliness despite social
+ease — looked like a strong quote candidate on the tweet alone. Checking the account's
+other recent posts (the "vet the account, not just the tweet" rule) showed combative
+political/culture-war content, including engagement with "Groyper"-associated discourse
+— skipped. Good reminder that a clean tweet doesn't guarantee a clean account; always
+check the profile, not just the matched post. Also reconfirmed the "testimonial that
+names a competitor" pattern (a genuine, heartfelt post about a great stranger-chat
+conversation was still tied to the twostrangers.pages.dev context — skipped for the same
+reason as before) and hit new rejection categories this cycle: NSFW/sex-work-adjacent
+narrative content and crude/hostile relationship discourse.
+
+**Result of the first extended-search cycle (~20:42 UTC):** ran 11 distinct angles
+(hashtags #buildinpublic/#indiehackers/#omegle — the last two hashtags returned zero
+results entirely, suggesting hashtag search isn't a useful channel here; several live-
+search phrase variations; @imadvay's newest posts; the Following feed). Still zero
+independent quote targets. What's actually out there in this niche right now breaks down
+almost entirely into: (a) other builders' own product-launch posts for similar apps
+(TwoStrangers, Drift Chat, hellostranger.pages.dev all surfaced — these go to FOLLOW, not
+quote, per the standing rule) and (b) fandom/nostalgia accounts riffing on Omegle
+(explicitly "Fan account"-labeled in one case). Did follow **@Bamdalas** (Drift Chat)
+this cycle, which is 2 follows logged so far from this exact pattern. Worth noting to the
+user: even at 3x the search effort, the independent-quote-content supply hasn't improved
+— the bottleneck looks structural (this niche's X conversation is dominated by other
+builders' launches, not third-party commentary), not a search-effort problem.
+

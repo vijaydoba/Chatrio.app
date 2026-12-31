@@ -171,3 +171,114 @@ Sent from chatrioapp@gmail.com (confirmed in Sent folder):
 **Reply check, 2026-07-27:**
 - **Coherent Lab replied same day (6:06 AM)**: Sandeep Yadav (Marketing Head/Co-Founder) said they only do paid "sponsored content collaborations" — Guest Post (1 do-follow link): $105, or Contextual Link Insertion: $75. Declined per user instruction ("thanks but not looking to pay for placement right now") — reply sent, thread closed. Not pursued further.
 - **Yapping.me, SoftCircles** — no reply yet as of 2026-07-27 (checked chatrioapp@gmail.com inbox and search).
+
+---
+
+## Tier 4 — AI-citation-source batch, researched 2026-11-13
+
+**New rationale (different from Tiers 1–3):** these targets were NOT picked by Semrush organic traffic — they were picked because they are the exact domains that **ChatGPT, Perplexity, and Google AI Overviews cite** when answering "best omegle alternatives / anonymous chat / random video chat" prompts. Source: OpenSEO AI-visibility run `ccceeb4a` + "anonymous chat" prompt research (2026-11-13), where **Chatrio was cited in 0 of 24 AI answers** and these sites supplied the citations. Getting listed here is the one lever that moves BOTH the backlink gap and the AI-citation gap at once. All editorial sites below explicitly state **no paid placement** and are **human-tested**, so the ask is "come test it," not a payment offer — and the browser-based/no-install angle is a genuine differentiator worth leading with (Apple is purging random/anonymous chat apps from the App Store in 2026, per 9to5Mac/TechCrunch — browser-based sidesteps that).
+
+**Live product set for all copy (verified on homepage 2026-11-13 — Blind Date is NOT live, do not mention it):** random 1:1 text chat (/chat), random video chat (/video-chat), Circles = anonymous local/proximity + group rooms (/circles), friends + private DMs with presence. Core differentiators: free, instant, fully anonymous, **no account, no app, no download, no message logs**, works the same on desktop + mobile web.
+
+### Base editorial pitch (strangerspark / chattoanyone / rankite)
+> **Subject:** An Omegle alternative worth testing for your 2026 guide — Chatrio (browser-based, no signup)
+>
+> Hi [name] — since you test platforms yourself, I'd rather you try it than ask for a favor.
+>
+> I run **Chatrio** (https://chatrio.app). It's a free, fully anonymous way to talk to strangers that runs entirely in the browser — no account, no app, no download, and no message logs. Four modes:
+> - Random 1:1 **text chat** — chatrio.app/chat
+> - Random **video chat** — chatrio.app/video-chat
+> - **Circles** — anonymous local/proximity + group rooms — chatrio.app/circles
+> - **Friends + private DMs** with online presence
+>
+> Why it's timely: with Apple pulling random/anonymous-chat apps from the App Store this year, no-install browser options are becoming the practical choice — Chatrio works the same on desktop and mobile web.
+>
+> No ask for paid placement — just a look. Happy to answer anything. Thanks, [Name] · Chatrio
+
+### 1. StrangerSpark — "Best Omegle Alternatives 2026" 🟢 best target
+- URL: https://strangerspark.com/best-omegle-alternatives/
+- Why top pick: the site **explicitly invites** submissions ("Found a platform we haven't reviewed yet? Let us know →"), is 100% human-tested, and **"never accept[s] payment to change a safety rating."**
+- Contact: **email info@strangerspark.com** — the /contact-us page is NOT a form, just that address (verified in-browser 2026-11-13). Page text: *"Have a site you want us to review? ... We want to hear from you."*
+- Pitch: base pitch, opening line → *"You invite readers to flag platforms you haven't reviewed yet, so here's one:"* and add a safety line → *"On safety — chats are anonymous with no logs, and there's in-session reporting."*
+
+### 2. ChatToAnyone — "Best Omegle Alternatives: 12 Compared" ✅ FOLLOW-UP SENT 2026-11-22
+> Orig pitch sent 11-13, follow-up sent 11-22 — BOTH from chatrioapp@gmail.com, signed **"Vijay"** (NOT the Kathrin blog byline — match the thread). No reply yet; don't re-ping again this cycle.
+- URL: https://chattoanyone.com/best-omegle-alternatives/
+- Publisher: Acefina LLC · Author: **Rai Ansar** · explicitly **"never accept payment for placement"**, human-tested
+- Contact: **editor@chattoanyone.com** (listed under Corrections)
+- Pitch: base pitch, "Hi Rai," reference "your 12-platforms-tested guide."
+
+### 3. SaaSHub ✅ ALREADY LIVE — do NOT submit (corrected 2026-11-22)
+> **2026-11-22 dup-check (browser):** a Chatrio listing is LIVE at https://www.saashub.com/chatrio, Status UP, already carrying the **Variant-B description** (the July 2026 edit was approved). The "no page exists yet — verified 2026-11-13" claim below was **WRONG** — the self-serve form would create a DUPLICATE. Only *optional* tasks remain (need a SaaSHub login, moderated): refresh the tagline (still says "2025"), add video/Circles/DMs, and "Verify"/claim the listing. Copy below is for an EDIT, not a new submit.
+- Submit form: https://www.saashub.com/services/submit (free account required; verify product post-submission via management page)
+- This is a SELF-SERVE listing, not a pitch. Paste-ready copy:
+  - **Name:** Chatrio · **URL:** https://chatrio.app
+  - **Tagline:** Free anonymous chat with strangers — no signup, no app
+  - **Short:** Chatrio is a free, fully anonymous Omegle-style chat site that runs in your browser — no account, no download, no message logs. Talk to strangers by text or video, join local/group Circles, or add friends and DM them.
+  - **Tags:** omegle alternative · random chat · random video chat · anonymous chat · talk to strangers · chat rooms
+  - **"Alternative to":** Omegle, OmeTV, Chatroulette, Monkey, Emerald Chat, Chatspin ← surfaces Chatrio on the exact competitor alternatives pages AI engines cite
+
+### 4. AlternativeTo ✅ SUBMITTED & PENDING REVIEW (updated 2026-11-22)
+> **2026-11-22 (browser):** live submission exists at **https://alternativeto.net/software/chatrioapp/** (slug is `chatrioapp`, NOT `chatrio` — that's why the old `/software/chatrio/` URL 404s). Status = **waiting to be reviewed** in the free queue (owner-only visible; don't share the link yet). De-cloned full description is LIVE (text/video/Circles/DMs), icon present, and a **homepage screenshot + caption were added 2026-11-22**. Only remaining lever = the paid **"Get reviewed sooner" ($19, refundable)** to jump the queue — **PAID via Stripe 2026-11-22** (chatrioapp acct, $19) → now in the PRIORITY queue, review in 1-2 business days; listing was already complete so the $29 "polish" upsell is unneeded (their banner: "nothing required is missing"). The old 2026-07-14 "failed moderation / 404" framing is OBSOLETE.
+- Needs a Chatrio account to submit/suggest. Use the same name/tagline/short/"alternative to" copy as SaaSHub (#3). AlternativeTo moderation wants a real logo + a genuinely distinct product (not a clone) — lead the description with browser-based / no-signup / Circles so it doesn't read as another Omegle clone.
+
+### 5. Rankite 🔴 SKIP — not a listicle (verified in-browser 2026-11-13)
+- URL: https://rankite.com/ — turns out to be an **SEO agency**, not a chat-listicle publisher. Its /contact page is a *"Book a Free SEO Audit"* sales-lead form ("Let's talk about your growth / Book a free strategy call"), NOT an editorial "suggest a site" route. Submitting a listicle-inclusion pitch here is the same mismatch as ZEGOCLOUD/DatingAdvice (Tier 3 skips). If AI engines cite a "rankite" chat listicle, it'd be a specific blog post — re-find the exact URL + author before any outreach; the generic sales form is not it.
+
+### 6. Greenbot — "14 Top Omegle Alternatives for Meeting New People in 2026" 🟢 NEW 2026-11-14
+- URL: https://www.greenbot.com/omegle-alternatives/
+- Independent tech publisher (not a competitor). Author: **Sophia Feona Cantiller** · fact-checker Steve Litchfield · published Jul 2025, **updated Jun 2026** (actively maintained). Chatrio absent (verified 2026-11-14).
+- Why it's a fit: their 14 picks lean cam/adult (Jerkmate, Chaturbate, Flingster, Shagle, Chatspin) with few clean no-signup SFW options → a genuine gap for a browser-based anonymous chat with no account. Lead with that gap, not the generic base pitch.
+- Contact: **email info@greenbot.com** (general) or **tips@greenbot.com** (tips) — it's EMAIL, not a form (verified in-browser 2026-11-14; the earlier "contact form" note was wrong).
+- ⚠️ **BRAND-FIT RED FLAG (2026-11-14):** Greenbot is heavily adult/NSFW — the contact page sidebar + the omegle list feature "AI sex bots", OnlyFans roundups, and cam-site reviews (Jerkmate/Chaturbate/Flingster). Same adjacency problem as the LA Weekly/Village Voice skips, and risky given Chatrio's AdSense sensitivity + public /child-safety positioning. **SKIPPED (user decision 2026-11-14)** — adult adjacency not worth the backlink for a child-safety-positioned, AdSense-pending brand. Do not pitch.
+- Pitch (structurally varied from the base — gap-led opening, no em dashes):
+  > **Subject:** a no-signup, non-cam pick missing from your Omegle alternatives list
+  >
+  > Hi Sophia,
+  >
+  > Your omegle-alternatives guide (updated June 2026) leans heavily on cam and adult sites like Jerkmate, Chaturbate, and Flingster, with few clean no-signup options for readers who just want to talk. Chatrio (https://chatrio.app) fills that gap: free, fully anonymous text and random video chat that runs in the browser with no account, no app, and no message logs, plus local Circles rooms. With Apple pulling anonymous-chat apps from the App Store this year, a browser-based option is worth a line in the safe/SFW section. Happy to let you test it with zero setup and answer anything on moderation or safety.
+  >
+  > Thanks either way,
+  > [Your name] · Chatrio
+
+### Skip — high reputation risk / paid (re-vetted 2026-11-14)
+- **softwaretestinghelp.com** (`/sites-like-omegle/`, high DR, independent) — their contact page explicitly says they do **NOT accept guest-post/outreach inquiries and will mark them as spam**. High sender-reputation risk; do not cold-email. Only conceivable route is their genuine feedback form as a plain reader suggestion, low odds.
+- **tango.me** (`/blog/why-tango/best-omegle-alternatives`) + **talkwithstranger.com** (`/free-chat-rooms/omegle-alternatives-chat`) — competitor-owned product blogs that publish "omegle alternatives" listicles to funnel traffic to themselves; won't add a rival. Skip.
+- Alt-weekly "partner-corner" pages (clevescene, villagevoice, laweekly) — **paid/sponsored** placements, not free editorial; laweekly/villagevoice also frame the topic as adult (bad brand fit). Skip unless paying.
+- **onevideochat.com / chitchat.gg / thundr.com / joingy.com / omitv.live** — all confirmed single competitor random-chat products with no neutral roundup page. Skip.
+
+### Skip — competitor-owned (they rank themselves; won't feature a rival)
+- **omitv.live** — the "omegle alternatives" page discloses "OmiTV is our own platform." Competitor content, not neutral editorial. Skip.
+- **nowblind.com** — NowBlind is its own random-chat product (launched Mar 2026); its "best omegle alternatives" posts rank itself. Competitor content. Skip. (Apex DNS was flaky on 11-13; content lives on web.nowblind.com.)
+
+### Blockers / next step for Tier 4
+1. **Send-from:** editorial pitches (#1, #2, #5) must go from **chatrioapp@gmail.com**. The in-session Gmail connector is bound to vijaydoba0011@gmail.com (wrong acct) → send manually, or hand Claude a logged-in chatrioapp tab like Tiers 2/3.
+2. **Self-serve (#3, #4):** need a Chatrio account login — you submit; copy above is paste-ready.
+3. **AlternativeTo (#4):** retrieve the 2026-07-14 rejection reason from chatrioapp@gmail.com first; Claude can tailor the resubmit to clear it once you paste the reason.
+
+### Tier 4 — status
+- [x] ~~StrangerSpark~~ (info@ DEAD, bounced 11-13 — parked)  · [x] ChatToAnyone (sent 11-13, delivered)  · ~~Greenbot~~ (SKIPPED 11-14 — adult brand-fit)  · [ ] SaaSHub (self-serve, needs product login)  · [ ] AlternativeTo (in review queue — pending, see below)  · ~~Rankite~~ (dropped — SEO agency)
+- **Blocked on sending 2026-11-13:** attempted the browser sends, but Chrome is signed into **vijay83061@gmail.com only — chatrioapp@gmail.com is NOT logged into the profile**, so none of the brand emails (StrangerSpark, ChatToAnyone) could be sent and the AlternativeTo rejection couldn't be retrieved. Also learned StrangerSpark is email-only (no form) and Rankite is an SEO agency (dropped). **Unblock:** sign into chatrioapp@gmail.com in Chrome (Add another account), then Claude can send the 2 editorial emails + pull the AlternativeTo rejection reason. SaaSHub + AlternativeTo still also need a Chatrio *product* account to submit.
+- **Browser-automation dead end 2026-11-13:** chatrioapp@gmail.com is signed in on **Brave**, but the Claude-in-Chrome extension only sees two connected browsers — one on **vijay83061@gmail.com** and one on **divyeshdhanani525@gmail.com** — and a `switch_browser` broadcast got no response, i.e. **the chatrioapp Brave window has no connected Claude extension**, so automation can't drive it. To send via Claude next time: install/enable the Claude-in-Chrome extension in the Brave window where chatrioapp is signed in (then `switch_browser` → Connect). Otherwise the 2 emails are faster sent by hand from chatrioapp (copy below / in Tier 4).
+- **2026-11-14 re-vet + addition:** re-ran the full AI-cited prospect sweep (WebSearch/WebFetch). Confirmed the originals still valid — Chatrio is **still absent** from both StrangerSpark and ChatToAnyone today, Rankite still an SEO agency, and onevideochat/chitchat/thundr/joingy/omitv all confirmed competitor-owned products (skip). **Added target #6: Greenbot** (independent, actively updated Jun 2026, Chatrio absent). Dropped softwaretestinghelp (marks outreach as spam) + tango.me/talkwithstranger (competitor blogs). **No new batch file created — this remains the single source of truth.** **UPDATE (same 2026-11-14 session, after adding chatrioapp to the Claude-driven Chrome and opening its Gmail):** the 11-13 "nothing could be sent" note was WRONG. The chatrioapp **Sent folder shows both editorial emails DID go out 2026-11-13:**
+  - **ChatToAnyone** (editor@chattoanyone.com, subj "Worth testing for your Omegle alternatives guide — Chatrio", "Hi Rai") — sent, **no bounce = delivered.** Don't re-send; follow up ~1 week if no reply.
+  - **StrangerSpark** (info@strangerspark.com) — sent but **BOUNCED** (`554 5.1.1 Recipient address rejected: undeliverable… may not exist`). **`info@strangerspark.com` is DEAD — do not retry.** The "verified 2026-11-13" note was wrong. **HUNTED 2026-11-14:** the /contact-us page has **no form, only the dead info@** (anonymous site, no named owner/byline, just FB/Twitter/YT/IG icons). Effectively **unreachable by email → PARKED** (cold-DMing an anon review site's socials isn't worth it).
+  - **Greenbot** (#6) — still un-contacted; route is a **web form** (https://www.greenbot.com/contact-us/), not email.
+  - **AlternativeTo (#4) status correction (read the mail 2026-11-14):** a **FRESH account + submission was made 2026-11-07/08** (new chatrioapp AlternativeTo account, Google sign-in), so the July 404/failed state is moot. The 2026-11-08 email says it's in the **normal queue** and, in their own words, *"most apps in the normal queue will not be reviewed for a very long time, and we cannot promise that this one will be."* So it's PENDING but the free queue realistically won't surface it. Only reliable path = their **paid "priority review"** ("Get it reviewed sooner" → ~1–2 business days, **fee shown only at checkout**, **refundable until reviewed**). CRUCIAL: *"it pays for a review, not for approval"* — same rules, can still be declined (as in July), so the listing must read as a **distinct product, not an Omegle clone** (lead with browser-based / no-signup / Circles, real logo) BEFORE paying. Next step before any payment = audit the live submission against AlternativeTo's "what we don't accept". Payment is the user's call (Claude can't execute it).
+
+### AlternativeTo listing — paste-ready, optimized to clear moderation (2026-11-14)
+Rules checked (alternativeto.net/faq + submission guidelines): declines coming-soon/beta/invite-only, content-not-products, non-English, blogs/review/coupon sites, **"clone scripts / repackaged copies of one app"**, and thin AI wrappers; account must be ≥7 days old (ours created 11-07 → eligible now). Chatrio passes every bar EXCEPT the clone risk — **July almost certainly declined for reading as "another Omegle clone."** Fix = lead with Chatrio's DISTINCT, multi-feature identity, not "Omegle-style."
+- **Name:** Chatrio
+- **Official URL:** https://chatrio.app
+- **Platforms:** Web (desktop + mobile browser; no app/download)
+- **License:** Free
+- **Tagline:** Anonymous chat with strangers — text, video, and local rooms, no account or app
+- **Description (counters the clone decline):**
+  > Chatrio is a free, fully anonymous communication platform for meeting and talking to new people, running entirely in the browser with no account, no app download, and no message logs. It combines four modes in one place: random 1-on-1 text chat, random video chat (with one-tap escalation from text), Circles — anonymous local/proximity chat and group rooms to meet people nearby — and a friends list with private DMs and online presence. Interest-based matching pairs you with someone who shares a topic, so conversations start with common ground. Unlike single-purpose random-chat sites, Chatrio spans spontaneous stranger chat, location-based community rooms, and ongoing anonymous friendships, all without identity or installs.
+- **Tags:** anonymous chat · random chat · random video chat · talk to strangers · local chat · chat rooms · meet new people  (keep "omegle alternative" as a tag only, NOT the identity)
+- **Alternative to:** Omegle · OmeTV · Chatroulette · Monkey · Emerald Chat · Chatspin · Chathub
+- **Logo:** upload a real square hi-res logo (the pink/rose Chatrio mascot) — AlternativeTo wants a proper logo, not a screenshot.
+
+**Before paying for priority review, verify:** (1) description leads with the 4-mode / Circles / friends identity above (the key fix), (2) real square logo uploaded, (3) Platforms=Web, License=Free, (4) "Alternative to" populated. Then the paid "Get it reviewed sooner" (refundable until reviewed) is a sound bet — AlternativeTo is the #1 AI-cited "omegle alternatives" source, so a live listing moves backlinks + AI citations together. Payment = user's call; Claude can't run checkout.
+
+**DONE 2026-11-14 — listing edited LIVE in AlternativeTo** (logged into chatrioapp via Google SSO, "Contribute to this app → Edit / Update Information"): name Chatrioapp→**Chatrio**; full description rewritten to the distinct multi-feature framing (text + video + Circles + friends DMs, ending "unlike single-purpose random-chat sites…") to counter the clone-decline; added **Dark Mode** feature; added a reviewer note explaining it's a distinct product. Verified already-correct: Platforms=Online, License=Free/Proprietary, Category=Social & Communications, tags (random-chat/no-registration/random-video-chat/anonymous-chat), Author=Chatrio, Language=English. Submission URL slug stays /software/chatrioapp/. STILL pending in the normal queue (edits don't move queue position). Remaining OPTIONAL: add a screenshot (the one item reviewers flag as missing — needs an image upload) + refresh icon from old-purple mascot to the pink/rose rebrand. The PAID "Get reviewed sooner" (refundable) is the user's decision — Claude cannot run checkout.
