@@ -3,12 +3,57 @@
   <head>
     <meta charset="utf-8" />
     <script>
-      // Apply theme before first paint to avoid a light flash.
-      // First-time visitors default to dark; returning users keep their saved choice.
+      // Apply the color theme before first paint to avoid a flash.
+      // Every fresh visit gets a RANDOM theme; a locked theme overrides that.
+      // NOTE: keep this map in sync with client/src/themes.ts (accent + base only).
       (function () {
+        // [key, base, primary, primary-2, grad1, grad2]
+        var THEMES = [
+          ["rosa","dark","#ec4899","#f43f5e","rgba(236,72,153,.18)","rgba(251,113,133,.12)"],
+          ["barolo","dark","#ef4444","#f87171","rgba(239,68,68,.18)","rgba(248,113,113,.10)"],
+          ["bellini","light","#db2777","#ec4899","rgba(219,39,119,.14)","rgba(236,72,153,.10)"],
+          ["laguna","dark","#14b8a6","#2dd4bf","rgba(20,184,166,.18)","rgba(45,212,191,.10)"],
+          ["azzurro","light","#2563eb","#3b82f6","rgba(37,99,235,.14)","rgba(59,130,246,.10)"],
+          ["notte","dark","#6366f1","#818cf8","rgba(99,102,241,.20)","rgba(129,140,248,.12)"],
+          ["indaco","dark","#8b5cf6","#a78bfa","rgba(139,92,246,.20)","rgba(167,139,250,.12)"],
+          ["smeraldo","light","#059669","#10b981","rgba(5,150,105,.14)","rgba(16,185,129,.10)"],
+          ["oro","dark","#f59e0b","#fbbf24","rgba(245,158,11,.18)","rgba(251,191,36,.10)"],
+          ["savana","dark","#f97316","#fb923c","rgba(249,115,22,.18)","rgba(251,146,60,.10)"],
+          ["espresso","light","#b45309","#d97706","rgba(180,83,9,.12)","rgba(217,119,6,.10)"],
+          ["grafite","dark","#94a3b8","#cbd5e1","rgba(148,163,184,.16)","rgba(203,213,225,.08)"]
+        ];
+        var byKey = {};
+        for (var i = 0; i < THEMES.length; i++) byKey[THEMES[i][0]] = THEMES[i];
+
+        function pick() {
+          // During prerender, bake the on-brand default so the static snapshot
+          // (also the SPA fallback) is never a random color.
+          if (window.__PRERENDERING__) return byKey["rosa"];
+          try {
+            var locked = localStorage.getItem("chatrio-theme-lock");
+            if (locked && byKey[locked]) return byKey[locked];
+          } catch (e) {}
+          return THEMES[Math.floor(Math.random() * THEMES.length)];
+        }
+
+        function hexToRgba(hex, a) {
+          var h = hex.replace("#", "");
+          return "rgba(" + parseInt(h.slice(0,2),16) + "," + parseInt(h.slice(2,4),16) +
+                 "," + parseInt(h.slice(4,6),16) + "," + a + ")";
+        }
+
         try {
-          var t = localStorage.getItem("theme") || "dark";
-          if (t === "dark") document.documentElement.classList.add("dark");
+          var t = pick();
+          var el = document.documentElement;
+          el.setAttribute("data-theme", t[0]);
+          el.setAttribute("data-theme-base", t[1]);
+          el.style.setProperty("--primary", t[2]);
+          el.style.setProperty("--primary-2", t[3]);
+          el.style.setProperty("--bg-grad-1", t[4]);
+          el.style.setProperty("--bg-grad-2", t[5]);
+          el.style.setProperty("--input-focus", hexToRgba(t[2], t[1] === "dark" ? 0.7 : 0.45));
+          if (t[1] === "dark") el.classList.add("dark");
+          else el.classList.remove("dark");
         } catch (e) {
           document.documentElement.classList.add("dark");
         }

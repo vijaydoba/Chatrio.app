@@ -12,6 +12,8 @@ import {
 import { initPush } from "./push";
 import NativeSplash from "./NativeSplash";
 import ChatrioMascot from "./components/ChatrioMascot";
+import ThemePicker from "./components/ThemePicker";
+import { THEME_MAP } from "./themes";
 import AccountMenu, { MobileAccount } from "./AccountMenu";
 import About from "./pages/About";
 import AuthorKathrinVogel from "./pages/AuthorKathrinVogel";
@@ -250,10 +252,19 @@ export default function App() {
   // preference is applied right after mount instead, in the effect below.
   const [theme, setTheme] = useState<Theme>("dark");
   const [soundOn, setSoundOn] = useState<boolean>(true);
+  const [themePickerOpen, setThemePickerOpen] = useState<boolean>(false);
 
   useEffect(() => {
-    const savedTheme = localStorage.getItem("theme") as Theme | null;
-    if (savedTheme && savedTheme !== "dark") setTheme(savedTheme);
+    // The first-paint script in index.html already applied a color theme
+    // (random, or the locked one). Sync React's light/dark base to whatever it
+    // chose so the toggle icon + `.dark` class match the visible palette.
+    const activeKey = document.documentElement.dataset.theme;
+    const activeBase = THEME_MAP[activeKey || ""]?.base;
+    if (activeBase) setTheme(activeBase);
+    else {
+      const savedTheme = localStorage.getItem("theme") as Theme | null;
+      if (savedTheme && savedTheme !== "dark") setTheme(savedTheme);
+    }
     if (localStorage.getItem("soundOn") === "off") setSoundOn(false);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -360,6 +371,14 @@ export default function App() {
             <div className="nav-actions">
               <button
                 className="nav-icon-btn"
+                onClick={() => setThemePickerOpen(true)}
+                aria-label="Color themes"
+                title="Color themes"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><circle cx="13.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/><circle cx="17.5" cy="10.5" r="1.5" fill="currentColor" stroke="none"/><circle cx="8.5" cy="7.5" r="1.5" fill="currentColor" stroke="none"/><circle cx="6.5" cy="12.5" r="1.5" fill="currentColor" stroke="none"/><path d="M12 2C6.5 2 2 6 2 11c0 4 3 7 7 7 1 0 2-.5 2-1.5 0-.5-.2-.9-.5-1.2-.3-.4-.5-.8-.5-1.3 0-1 .9-1.8 2-1.8h2.3c3 0 5.2-2.2 5.2-5.2C19.8 4.4 16.4 2 12 2z"/></svg>
+              </button>
+              <button
+                className="nav-icon-btn"
                 onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
                 aria-label="Toggle theme"
                 title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
@@ -435,6 +454,14 @@ export default function App() {
         <div className="drawer-footer">
           <button
             className="drawer-icon-btn"
+            onClick={() => { setThemePickerOpen(true); setNavOpen(false); }}
+            aria-label="Color themes"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" width="15" height="15"><circle cx="13.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/><circle cx="17.5" cy="10.5" r="1.5" fill="currentColor" stroke="none"/><circle cx="8.5" cy="7.5" r="1.5" fill="currentColor" stroke="none"/><circle cx="6.5" cy="12.5" r="1.5" fill="currentColor" stroke="none"/><path d="M12 2C6.5 2 2 6 2 11c0 4 3 7 7 7 1 0 2-.5 2-1.5 0-.5-.2-.9-.5-1.2-.3-.4-.5-.8-.5-1.3 0-1 .9-1.8 2-1.8h2.3c3 0 5.2-2.2 5.2-5.2C19.8 4.4 16.4 2 12 2z"/></svg>
+            Themes
+          </button>
+          <button
+            className="drawer-icon-btn"
             onClick={() => { setTheme(theme === "dark" ? "light" : "dark"); setNavOpen(false); }}
             aria-label="Toggle theme"
           >
@@ -464,6 +491,12 @@ export default function App() {
       )}
       </>
       )}
+
+      <ThemePicker
+        open={themePickerOpen}
+        onClose={() => setThemePickerOpen(false)}
+        onBaseChange={(base) => setTheme(base)}
+      />
 
       {/* --------------------------- */}
 

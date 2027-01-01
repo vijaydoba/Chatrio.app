@@ -29,7 +29,7 @@
   font-size: clamp(28px, 6vw, 42px);
   line-height: 1.1;
   margin: 0 0 12px;
-  background: linear-gradient(135deg, #ec4899, #f43f5e);
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -84,7 +84,7 @@
 }
 .cstart-chip.is-active {
   color: #fff;
-  background: linear-gradient(135deg, #ec4899, #f43f5e);
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
   border-color: transparent;
 }
 
@@ -142,7 +142,7 @@
 }
 .cstart-btn-primary {
   color: #fff;
-  background: linear-gradient(135deg, #ec4899, #f43f5e);
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
   border-color: transparent;
 }
 .cstart-btn-primary:hover {
