@@ -26,9 +26,12 @@ export interface ColorTheme {
 }
 
 export const THEMES: ColorTheme[] = [
-  { key: "rosa",     name: "Rosa",       base: "dark",  primary: "#ec4899", primary2: "#f43f5e", grad1: "rgba(236,72,153,.18)", grad2: "rgba(251,113,133,.12)" },
+  // Dark / Light are the classic neutral looks (what the old toggle gave),
+  // now just two entries in the picker. Keep their keys as rosa/bellini so the
+  // prerender default and any saved locks keep working.
+  { key: "rosa",     name: "Dark",       base: "dark",  primary: "#ec4899", primary2: "#f43f5e", grad1: "rgba(236,72,153,.18)", grad2: "rgba(251,113,133,.12)" },
+  { key: "bellini",  name: "Light",      base: "light", primary: "#db2777", primary2: "#ec4899", grad1: "rgba(219,39,119,.14)", grad2: "rgba(236,72,153,.10)" },
   { key: "barolo",   name: "Barolo",     base: "dark",  primary: "#ef4444", primary2: "#f87171", grad1: "rgba(239,68,68,.18)",  grad2: "rgba(248,113,113,.10)" },
-  { key: "bellini",  name: "Bellini",    base: "light", primary: "#db2777", primary2: "#ec4899", grad1: "rgba(219,39,119,.14)", grad2: "rgba(236,72,153,.10)" },
   { key: "laguna",   name: "Laguna",     base: "dark",  primary: "#14b8a6", primary2: "#2dd4bf", grad1: "rgba(20,184,166,.18)", grad2: "rgba(45,212,191,.10)" },
   { key: "azzurro",  name: "Azzurro",    base: "light", primary: "#2563eb", primary2: "#3b82f6", grad1: "rgba(37,99,235,.14)",  grad2: "rgba(59,130,246,.10)" },
   { key: "notte",    name: "Notte Artica", base: "dark", primary: "#6366f1", primary2: "#818cf8", grad1: "rgba(99,102,241,.20)", grad2: "rgba(129,140,248,.12)" },

@@ -42,12 +42,11 @@ const VIDEO_SIGNAL_EVENTS = [
 
 type ChatProps = {
   theme: Theme;
-  setTheme: (t: Theme) => void;
   soundOn: boolean;
   setSoundOn: (fn: (s: boolean) => boolean) => void;
 };
 
-export default function Chat({ theme, setTheme, soundOn, setSoundOn }: ChatProps) {
+export default function Chat({ theme, soundOn, setSoundOn }: ChatProps) {
   const navigate = useNavigate();
   const [mode, setMode] = useState<Mode>("idle");
   const [username, setUsername] = useState("Stranger");
@@ -922,12 +921,6 @@ export default function Chat({ theme, setTheme, soundOn, setSoundOn }: ChatProps
             )
           ) : null}
           <div className="lobby-topbar-actions">
-            <button className="lobby-icon-btn" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} aria-label="Toggle theme">
-              {theme === "dark"
-                ? <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
-                : <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
-              }
-            </button>
             <button className="lobby-icon-btn" onClick={() => setSoundOn((s) => !s)} aria-label="Toggle sound">
               {soundOn
                 ? <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 010 14.14M15.54 8.46a5 5 0 010 7.07"/></svg>

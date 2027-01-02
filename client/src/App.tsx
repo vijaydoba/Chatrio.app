@@ -379,18 +379,6 @@ export default function App() {
               </button>
               <button
                 className="nav-icon-btn"
-                onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-                aria-label="Toggle theme"
-                title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-              >
-                {theme === "dark" ? (
-                  <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4.22 1.78a1 1 0 011.42 1.42l-.71.7a1 1 0 11-1.42-1.41l.71-.71zM18 9a1 1 0 110 2h-1a1 1 0 110-2h1zM4.22 4.78a1 1 0 010 1.42l-.71.71a1 1 0 01-1.42-1.42l.71-.71a1 1 0 011.42 0zM10 16a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zm6.36-2.64a1 1 0 010 1.41l-.71.71a1 1 0 11-1.41-1.41l.7-.71a1 1 0 011.42 0zM3 9a1 1 0 110 2H2a1 1 0 110-2h1zm1.22 4.36a1 1 0 011.41 0l.71.71a1 1 0 11-1.41 1.41l-.71-.7a1 1 0 010-1.42zM10 6a4 4 0 100 8 4 4 0 000-8z"/></svg>
-                ) : (
-                  <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>
-                )}
-              </button>
-              <button
-                className="nav-icon-btn"
                 onClick={() => setSoundOn((s) => !s)}
                 aria-label="Toggle sound"
                 title={soundOn ? "Mute sounds" : "Unmute sounds"}
@@ -462,17 +450,6 @@ export default function App() {
           </button>
           <button
             className="drawer-icon-btn"
-            onClick={() => { setTheme(theme === "dark" ? "light" : "dark"); setNavOpen(false); }}
-            aria-label="Toggle theme"
-          >
-            {theme === "dark"
-              ? <svg viewBox="0 0 20 20" fill="currentColor" width="15" height="15"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4.22 1.78a1 1 0 011.42 1.42l-.71.7a1 1 0 11-1.42-1.41l.71-.71zM18 9a1 1 0 110 2h-1a1 1 0 110-2h1zM4.22 4.78a1 1 0 010 1.42l-.71.71a1 1 0 01-1.42-1.42l.71-.71a1 1 0 011.42 0zM10 16a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zm6.36-2.64a1 1 0 010 1.41l-.71.71a1 1 0 11-1.41-1.41l.7-.71a1 1 0 011.42 0zM3 9a1 1 0 110 2H2a1 1 0 110-2h1zm1.22 4.36a1 1 0 011.41 0l.71.71a1 1 0 11-1.41 1.41l-.71-.7a1 1 0 010-1.42zM10 6a4 4 0 100 8 4 4 0 000-8z"/></svg>
-              : <svg viewBox="0 0 20 20" fill="currentColor" width="15" height="15"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>
-            }
-            {theme === "dark" ? "Light" : "Dark"}
-          </button>
-          <button
-            className="drawer-icon-btn"
             onClick={() => { setSoundOn((s) => !s); setNavOpen(false); }}
             aria-label="Toggle sound"
           >
@@ -505,7 +482,7 @@ export default function App() {
           {usesLazyProductRoute ? (
             <Suspense fallback={<div className="route-loading" role="status">Loading…</div>}>
               <Routes>
-                <Route path="/chat" element={<Chat theme={theme} setTheme={setTheme} soundOn={soundOn} setSoundOn={setSoundOn} />} />
+                <Route path="/chat" element={<Chat theme={theme} soundOn={soundOn} setSoundOn={setSoundOn} />} />
                 <Route path="/video-chat" element={<VideoChat />} />
                 <Route path="/circles" element={<CirclesLocal />} />
                 <Route path="/circles/app" element={<CirclesApp />} />
