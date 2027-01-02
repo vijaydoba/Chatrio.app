@@ -146,6 +146,10 @@ const faqs = [
     a: "No account is needed. Visit Chatrio, choose a nickname (or stay as \"Stranger\"), pick your interests, and click New Chat. No email, no password, no profile required.",
   },
   {
+    q: "Can I chat anonymously with no account, phone number, or social login?",
+    a: "Yes. Anonymous text chat needs nothing to start — no account, no email, no phone number, and no Google or social login. Pick a nickname (or stay \"Stranger\"), choose a few interests, and you're matched with a stranger in seconds.",
+  },
+  {
     q: "Is my chat history saved anywhere?",
     a: "No. Messages are delivered in real time but never stored on Chatrio's servers. The moment you close the chat, your conversation is gone permanently.",
   },
@@ -184,6 +188,10 @@ const faqs = [
   {
     q: "What is Circles?",
     a: "Circles is Chatrio's newest feature — an anonymous local chat to meet people near you. Your location is only ever shared approximately (never exact), you send one intro message before a chat opens, and you can join local group rooms too. No account required.",
+  },
+  {
+    q: "Can I text chat with strangers without turning on my camera?",
+    a: "Yes. Chatrio starts as text chat and the camera is never required — you can keep a conversation text-only the whole time. Video is opt-in: tap the camera icon only if you both decide to switch to a live call.",
   },
   {
     q: "Can I video chat on Chatrio?",
